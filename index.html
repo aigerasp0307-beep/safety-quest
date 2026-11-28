@@ -474,6 +474,104 @@ transition:
 width .8s ease;
 
 }
+.journey-map{
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+margin-top:30px;
+
+}
+
+.journey-step{
+
+width:340px;
+
+background:white;
+
+padding:20px;
+
+border-radius:24px;
+
+text-align:center;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.journey-step:hover{
+
+transform:translateY(-4px);
+
+}
+
+.journey-icon{
+
+font-size:48px;
+
+margin-bottom:10px;
+
+}
+
+.journey-title{
+
+font-weight:700;
+
+font-size:18px;
+
+}
+
+.journey-line{
+
+width:6px;
+height:45px;
+
+background:
+linear-gradient(
+180deg,
+#2563eb,
+#7c3aed
+);
+
+border-radius:20px;
+
+}
+
+.active{
+
+border:3px solid #2563eb;
+
+}
+
+.available{
+
+border:3px solid #22c55e;
+
+}
+
+.locked{
+
+opacity:.45;
+
+}
+
+.legend{
+
+background:
+linear-gradient(
+135deg,
+#fef3c7,
+#fde68a
+);
+
+}
+  
 </style>
 </head>
 
@@ -618,74 +716,99 @@ Safety Coins
 Миссияны бастау үшін локацияны таңдаңыз
 </p>
 
-<div class="kaz-map">
+<div class="journey-map">
 
-<svg
-viewBox="0 0 900 500"
-class="kaz-svg">
+<div class="journey-step active">
 
-<path
-d="M150 250
-L230 180
-L340 170
-L420 120
-L560 110
-L690 150
-L760 220
-L730 330
-L640 390
-L500 370
-L360 400
-L250 370
-L150 250 Z"
+<div class="journey-icon">👷</div>
 
-fill="#eef4ff"
-stroke="#2563eb"
-stroke-width="4"/>
+<div class="journey-title">
+Электромонтер
+</div>
 
-<circle
-cx="280"
-cy="300"
-r="16"
-class="location-point"
-onclick="startLocation('station')" />
+</div>
 
-<text x="305" y="305">
-📡 Базалық станция
-</text>
+<div class="journey-line"></div>
 
-<circle
-cx="420"
-cy="230"
-r="16"
-class="location-point"
-onclick="startLocation('tower')" />
+<div class="journey-step available"
+onclick="startLocation('station')">
 
-<text x="445" y="235">
-🗼 Байланыс тірегі
-</text>
+<div class="journey-icon">📡</div>
 
-<circle
-cx="560"
-cy="210"
-r="16"
-class="location-point"
-onclick="startLocation('server')" />
+<div class="journey-title">
+Базалық станция
+</div>
 
-<text x="585" y="215">
-🖥 Серверлік бөлме
-</text>
+<div id="stationStatus">
+🎯 Қолжетімді
+</div>
 
-<circle
-cx="650"
-cy="300"
-r="16"
-class="location-point"
-onclick="startLocation('datacenter')" />
+</div>
 
-<text x="675" y="305">
-🏢 Деректер орталығы
-</text>
+<div class="journey-line"></div>
+
+<div class="journey-step locked"
+onclick="startLocation('tower')">
+
+<div class="journey-icon">🗼</div>
+
+<div class="journey-title">
+Байланыс тірегі
+</div>
+
+<div id="towerStatus">
+🔒 Жабық
+</div>
+
+</div>
+
+<div class="journey-line"></div>
+
+<div class="journey-step locked"
+onclick="startLocation('server')">
+
+<div class="journey-icon">🖥</div>
+
+<div class="journey-title">
+Серверлік бөлме
+</div>
+
+<div id="serverStatus">
+🔒 Жабық
+</div>
+
+</div>
+
+<div class="journey-line"></div>
+
+<div class="journey-step locked"
+onclick="startLocation('datacenter')">
+
+<div class="journey-icon">🏢</div>
+
+<div class="journey-title">
+Деректер орталығы
+</div>
+
+<div id="dcStatus">
+🔒 Жабық
+</div>
+
+</div>
+
+<div class="journey-line"></div>
+
+<div class="journey-step legend">
+
+<div class="journey-icon">🏆</div>
+
+<div class="journey-title">
+Қауіпсіздік Аңызы
+</div>
+
+</div>
+
+</div>
 
 </svg>
 
