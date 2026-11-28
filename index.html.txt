@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Quest</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI,sans-serif;
+    background:#0b1020;
+    color:white;
+}
+
+header{
+    background:linear-gradient(135deg,#00A0E3,#005AA9);
+    padding:25px;
+    text-align:center;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:#182338;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+button{
+    background:#00A0E3;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#00c8ff;
+}
+
+.hidden{
+    display:none;
+}
+
+.risk{
+    background:#24324f;
+    margin:10px 0;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
