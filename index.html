@@ -15,12 +15,28 @@ box-sizing:border-box;
 font-family:"Segoe UI",sans-serif;
 }
 
+:root{
+--bg:#050816;
+--card:#0f172a;
+--card2:#111c33;
+--cyan:#00e5ff;
+--blue:#3b82f6;
+--purple:#8b5cf6;
+--green:#22c55e;
+--text:#f8fafc;
+--muted:#94a3b8;
+}
+
 body{
 background:
-linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),
-linear-gradient(135deg,#003366,#001122);
+radial-gradient(circle at top left,#0f2847 0%,transparent 35%),
+radial-gradient(circle at bottom right,#34185f 0%,transparent 35%),
+#050816;
+
+color:var(--text);
+
 min-height:100vh;
-color:white;
+overflow-x:hidden;
 }
 
 .container{
@@ -31,26 +47,49 @@ padding:40px 20px;
 
 .hero{
 text-align:center;
-margin-top:50px;
+margin-top:30px;
+margin-bottom:35px;
 }
 
 .hero h1{
-font-size:60px;
-margin-bottom:15px;
-color:#00d5ff;
+font-size:72px;
+
+background:
+linear-gradient(
+90deg,
+#00e5ff,
+#3b82f6,
+#8b5cf6
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 20px rgba(0,229,255,.3);
 }
 
 .hero p{
-font-size:20px;
-opacity:.9;
+font-size:22px;
+color:var(--muted);
+margin-top:12px;
 }
 
 .panel{
-margin-top:40px;
-background:#172033;
-padding:25px;
-border-radius:20px;
-box-shadow:0 10px 30px rgba(0,0,0,.4);
+background:
+rgba(15,23,42,.85);
+
+backdrop-filter:blur(15px);
+
+border:
+1px solid rgba(0,229,255,.15);
+
+border-radius:25px;
+
+padding:30px;
+
+box-shadow:
+0 0 40px rgba(0,229,255,.08);
 }
 
 .player{
@@ -60,101 +99,218 @@ gap:20px;
 }
 
 .card{
-background:#0f1728;
-padding:20px;
-border-radius:15px;
+background:
+rgba(17,28,51,.9);
+
+padding:25px;
+
+border-radius:20px;
+
+border:
+1px solid rgba(0,229,255,.15);
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.avatar{
+width:90px;
+height:90px;
+
+border-radius:50%;
+
+background:
+linear-gradient(
+135deg,
+#00e5ff,
+#3b82f6
+);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:42px;
+
+box-shadow:
+0 0 30px rgba(0,229,255,.5);
 }
 
 .level{
-font-size:24px;
+font-size:28px;
 font-weight:bold;
 color:#00ffd0;
 }
 
 .xpBar{
 width:100%;
-height:24px;
-background:#2b3650;
+height:28px;
+
+background:#111827;
+
 border-radius:50px;
+
 overflow:hidden;
-margin-top:10px;
+
+margin-top:12px;
+
+border:
+1px solid rgba(255,255,255,.1);
 }
 
 .xpFill{
 height:100%;
-background:linear-gradient(90deg,#00A0E3,#00ff95);
+
+background:
+linear-gradient(
+90deg,
+#00e5ff,
+#22c55e,
+#00e5ff
+);
+
+background-size:300%;
+
+animation:move 4s linear infinite;
 width:0%;
+}
+
+@keyframes move{
+
+0%{
+background-position:0%;
+}
+
+100%{
+background-position:300%;
+}
+
+}
+
+#xpText{
+margin-top:10px;
+}
+
+.action-buttons{
+display:flex;
+gap:10px;
+margin-top:18px;
+flex-wrap:wrap;
+}
+
+.action-buttons button,
+.menu button{
+
+background:
+linear-gradient(
+135deg,
+#111827,
+#1e293b
+);
+
+border:
+1px solid rgba(0,229,255,.25);
+
+color:white;
+
+cursor:pointer;
+
 transition:.3s;
+}
+
+.action-buttons button{
+
+padding:12px 18px;
+border-radius:12px;
 }
 
 .menu{
-margin-top:30px;
+margin-top:35px;
+
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:18px;
 }
 
 .menu button{
-padding:20px;
+
+padding:24px;
+
 font-size:18px;
-border:none;
-border-radius:15px;
-cursor:pointer;
-background:#24324f;
-color:white;
-transition:.3s;
+
+border-radius:18px;
 }
 
-.menu button:hover{
-transform:translateY(-4px);
-background:#00A0E3;
+.menu button:hover,
+.action-buttons button:hover{
+
+transform:
+translateY(-5px)
+scale(1.03);
+
+background:
+linear-gradient(
+135deg,
+#00a4ff,
+#396bff
+);
+
+box-shadow:
+0 0 25px rgba(0,229,255,.35);
 }
 
 .career{
-margin-top:30px;
+margin-top:35px;
+}
+
+.career h2{
+color:var(--cyan);
+margin-bottom:15px;
 }
 
 .career ul{
-margin-top:15px;
 padding-left:20px;
 line-height:2;
 }
 
+.career li{
+color:#dce3ec;
+}
+
+.hud{
+margin-top:15px;
+padding:10px;
+border-left:3px solid var(--cyan);
+background:#0b1324;
+}
+
 .footer{
 text-align:center;
-padding:30px;
-opacity:.7;
 margin-top:50px;
-}
-
-.action-buttons{
-margin-top:20px;
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-}
-
-.action-buttons button{
-padding:10px 18px;
-border:none;
-border-radius:10px;
-cursor:pointer;
-background:#00A0E3;
-color:white;
-}
-
-.action-buttons button:hover{
-background:#00cfff;
+padding:20px;
+color:#93a4be;
 }
 
 @media(max-width:768px){
 
 .hero h1{
-font-size:40px;
+font-size:42px;
 }
 
 .player{
 grid-template-columns:1fr;
+}
+
+.avatar{
+width:70px;
+height:70px;
+font-size:34px;
 }
 
 }
@@ -168,11 +324,9 @@ grid-template-columns:1fr;
 
 <div class="hero">
 
-<h1>🛡 SAFETY QUEST</h1>
+<h1>SAFETY QUEST</h1>
 
-<p>
-Аңызға айналған қауіпсіздік
-</p>
+<p>Аңызға айналған қауіпсіздік</p>
 
 </div>
 
@@ -182,23 +336,35 @@ grid-template-columns:1fr;
 
 <div class="card">
 
-<h3>👤 Кейіпкер</h3>
+<div class="profile">
 
-<br>
+<div class="avatar">
+🛡
+</div>
 
-<div class="level" id="rank">
+<div>
+
+<h3>Кейіпкер</h3>
+
+<div id="rank" class="level">
 Электромонтер
 </div>
 
-<br>
+</div>
 
-<p>XP:</p>
+</div>
+
+<div class="hud">
+
+<p>XP деңгейі</p>
 
 <div class="xpBar">
 <div id="xpFill" class="xpFill"></div>
 </div>
 
-<p id="xpText">0 / 100 XP</p>
+<p id="xpText">0 XP</p>
+
+</div>
 
 <div class="action-buttons">
 
@@ -207,7 +373,7 @@ grid-template-columns:1fr;
 </button>
 
 <button onclick="resetGame()">
-Тазалау
+Прогресті тазалау
 </button>
 
 </div>
@@ -216,13 +382,14 @@ grid-template-columns:1fr;
 
 <div class="card">
 
-<h3>🏆 Келесі мақсат</h3>
+<h3>🎯 Мақсат</h3>
 
 <br>
 
 <p>
-Қауіпті анықтаңыз, миссияларды орындаңыз және
-«Қауіпсіздік Аңызы» атағына жетіңіз.
+Қауіпті бірінші болып анықтаңыз,
+тәжірибе жинаңыз және
+«Қауіпсіздік Аңызы» мәртебесіне жетіңіз.
 </p>
 
 <br>
@@ -243,14 +410,23 @@ grid-template-columns:1fr;
 <h2>📈 Мансап жолы</h2>
 
 <ul>
+
 <li>1. Электромонтер</li>
+
 <li>2. Электромеханик</li>
+
 <li>3. Аға электромеханик</li>
+
 <li>4. Инженер</li>
+
 <li>5. Жетекші инженер</li>
+
 <li>6. Учаске бастығы</li>
+
 <li>7. Орталық бастығы</li>
+
 <li>🏆 Қауіпсіздік Аңызы</li>
+
 </ul>
 
 </div>
@@ -278,16 +454,14 @@ grid-template-columns:1fr;
 </div>
 
 <div class="footer">
-
-Safety Quest 1.0 MVP
-
+Safety Quest v1.0 • RPG Safety Platform
 </div>
 
 </div>
 
 <script>
 
-const levels = [
+const levels=[
 "Электромонтер",
 "Электромеханик",
 "Аға электромеханик",
@@ -298,37 +472,40 @@ const levels = [
 "Қауіпсіздік Аңызы"
 ];
 
-let xp = parseInt(localStorage.getItem("xp")) || 0;
+let xp=
+parseInt(localStorage.getItem("safety_xp"))
+|| 0;
 
 function updateUI(){
 
-let levelIndex = Math.min(
+let levelIndex=Math.min(
 Math.floor(xp/100),
 levels.length-1
 );
 
-document.getElementById("rank").innerText =
+document.getElementById("rank").innerText=
 levels[levelIndex];
 
-let nextIndex =
-Math.min(levelIndex+1,levels.length-1);
+let next=
+Math.min(levelIndex+1,
+levels.length-1);
 
-document.getElementById("nextRank").innerText =
-levels[nextIndex];
+document.getElementById("nextRank").innerText=
+levels[next];
 
-document.getElementById("xpText").innerText =
+document.getElementById("xpText").innerText=
 xp + " XP";
 
-document.getElementById("xpFill").style.width =
+document.getElementById("xpFill").style.width=
 (Math.min(xp%100,100)) + "%";
 
-localStorage.setItem("xp",xp);
+localStorage.setItem("safety_xp",xp);
 
 }
 
 function gainXP(amount){
 
-xp += amount;
+xp+=amount;
 
 updateUI();
 
@@ -336,11 +513,11 @@ updateUI();
 
 function resetGame(){
 
-if(confirm("Прогресті өшіру керек пе?")){
+if(confirm("Прогресті толық өшіру керек пе?")){
 
-xp = 0;
+xp=0;
 
-localStorage.removeItem("xp");
+localStorage.removeItem("safety_xp");
 
 updateUI();
 
