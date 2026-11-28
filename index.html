@@ -327,6 +327,21 @@ box-shadow:
 0 10px 25px rgba(0,0,0,.08);
 }
 
+  .location-completed{
+
+background:
+linear-gradient(
+135deg,
+#dcfce7,
+#bbf7d0
+);
+
+border:2px solid #22c55e;
+
+animation:
+completedPulse 2s infinite;
+
+}
 .location:hover{
 
 transform:
@@ -357,6 +372,71 @@ background:#eef2ff;
 
 font-weight:600;
 }
+  @keyframes completedPulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.02);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+.kaz-map{
+
+margin-top:30px;
+
+display:flex;
+justify-content:center;
+
+}
+
+.kaz-svg{
+
+width:100%;
+max-width:900px;
+height:auto;
+
+}
+
+.location-point{
+
+fill:#7c3aed;
+
+stroke:white;
+
+stroke-width:4;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.location-point:hover{
+
+fill:#2563eb;
+
+filter:drop-shadow(0 0 10px #2563eb);
+
+}
+
+.kaz-svg text{
+
+font-size:18px;
+
+font-weight:700;
+
+fill:#475569;
+
+cursor:pointer;
+
+}  
 </style>
 </head>
 
@@ -501,70 +581,76 @@ Safety Coins
 Миссияны бастау үшін локацияны таңдаңыз
 </p>
 
-<div class="map-grid">
+<div class="kaz-map">
 
-<div class="location" onclick="startLocation('station')">
+<svg
+viewBox="0 0 900 500"
+class="kaz-svg">
 
-<div class="location-icon">
-📡
-</div>
+<path
+d="M150 250
+L230 180
+L340 170
+L420 120
+L560 110
+L690 150
+L760 220
+L730 330
+L640 390
+L500 370
+L360 400
+L250 370
+L150 250 Z"
 
-<h3>Базалық станция</h3>
+fill="#eef4ff"
+stroke="#2563eb"
+stroke-width="4"/>
 
-<p>+100 XP</p>
+<circle
+cx="280"
+cy="300"
+r="16"
+class="location-point"
+onclick="startLocation('station')" />
 
-<div id="stationStatus" class="status">
-🎯 Қолжетімді
-</div>
+<text x="305" y="305">
+📡 Базалық станция
+</text>
 
-</div>
+<circle
+cx="420"
+cy="230"
+r="16"
+class="location-point"
+onclick="startLocation('tower')" />
 
-<div class="location" onclick="startLocation('tower')">
+<text x="445" y="235">
+🗼 Байланыс тірегі
+</text>
 
-<div class="location-icon">
-🗼
-</div>
+<circle
+cx="560"
+cy="210"
+r="16"
+class="location-point"
+onclick="startLocation('server')" />
 
-<h3>Байланыс тірегі</h3>
+<text x="585" y="215">
+🖥 Серверлік бөлме
+</text>
 
-<p>+150 XP</p>
+<circle
+cx="650"
+cy="300"
+r="16"
+class="location-point"
+onclick="startLocation('datacenter')" />
 
-<div id="towerStatus" class="status">
-🎯 Қолжетімді
-</div>
+<text x="675" y="305">
+🏢 Деректер орталығы
+</text>
 
-</div>
-
-<div class="location" onclick="startLocation('server')">
-
-<div class="location-icon">
-🖥</div>
-
-<h3>Серверлік бөлме</h3>
-
-<p>+200 XP</p>
-
-<div id="serverStatus" class="status">
-🎯 Қолжетімді
-</div>
-
-</div>
-
-<div class="location" onclick="startLocation('datacenter')">
-
-<div class="location-icon">
-🏢
-</div>
-
-<h3>Деректер орталығы</h3>
-
-<p>+300 XP</p>
-
-<div id="dcStatus" class="status">
-🎯 Қолжетімді
-</div>
-
-</div>
+</svg>
 
 </div>
 
@@ -577,6 +663,9 @@ Safety Coins
 0 / 4 локация
 </p>
 
+  <p id="mapPercent">
+0%
+</p>
 </div>
 Safety Quest 1.0 • Module 1
 
@@ -819,6 +908,10 @@ el.innerHTML="✅ Аяқталды";
 
 el.style.background="#dcfce7";
 
+el.parentElement.classList.add(
+"location-completed"
+);
+
 }else{
 
 el.innerHTML="🎯 Қолжетімді";
@@ -838,7 +931,28 @@ if(progress){
 progress.innerText =
 player.completedLocations.length +
 " / 4 локация";
+
+  const percent =
+Math.round(
+player.completedLocations.length
+/ 4 * 100
+);
+
+const percentElement =
+document.getElementById(
+"mapPercent"
+);
+
+if(percentElement){
+
+percentElement.innerText =
+percent + "% зерттелді";
+
 }
+}
+
+}
+  
 updateUI();
 
 </script>
