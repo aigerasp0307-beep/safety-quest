@@ -288,7 +288,75 @@ font-size:42px;
 }
 
 }
+.map-section{
+margin-top:30px;
+}
 
+.map-text{
+color:#64748b;
+margin-top:10px;
+}
+
+.map-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:20px;
+}
+
+.location{
+
+background:white;
+
+padding:25px;
+
+border-radius:24px;
+
+cursor:pointer;
+
+text-align:center;
+
+transition:.3s;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.08);
+}
+
+.location:hover{
+
+transform:
+translateY(-5px);
+
+box-shadow:
+0 15px 35px rgba(37,99,235,.15);
+}
+
+.location-icon{
+
+font-size:48px;
+
+margin-bottom:15px;
+}
+
+.status{
+
+margin-top:10px;
+
+display:inline-block;
+
+padding:8px 12px;
+
+border-radius:20px;
+
+background:#eef2ff;
+
+font-weight:600;
+}
 </style>
 </head>
 
@@ -425,7 +493,82 @@ Safety Coins
 </div>
 
 <div class="footer">
+<div class="card map-section">
 
+<h2>🗺 Қазақстан картасы</h2>
+
+<p class="map-text">
+Миссияны бастау үшін локацияны таңдаңыз
+</p>
+
+<div class="map-grid">
+
+<div class="location" onclick="startLocation('station')">
+
+<div class="location-icon">
+📡
+</div>
+
+<h3>Базалық станция</h3>
+
+<p>+100 XP</p>
+
+<div id="stationStatus" class="status">
+🎯 Қолжетімді
+</div>
+
+</div>
+
+<div class="location" onclick="startLocation('tower')">
+
+<div class="location-icon">
+🗼
+</div>
+
+<h3>Байланыс тірегі</h3>
+
+<p>+150 XP</p>
+
+<div id="towerStatus" class="status">
+🎯 Қолжетімді
+</div>
+
+</div>
+
+<div class="location" onclick="startLocation('server')">
+
+<div class="location-icon">
+🖥</div>
+
+<h3>Серверлік бөлме</h3>
+
+<p>+200 XP</p>
+
+<div id="serverStatus" class="status">
+🎯 Қолжетімді
+</div>
+
+</div>
+
+<div class="location" onclick="startLocation('datacenter')">
+
+<div class="location-icon">
+🏢
+</div>
+
+<h3>Деректер орталығы</h3>
+
+<p>+300 XP</p>
+
+<div id="dcStatus" class="status">
+🎯 Қолжетімді
+</div>
+
+</div>
+
+</div>
+
+</div>
 Safety Quest 1.0 • Module 1
 
 </div>
@@ -527,7 +670,7 @@ document.getElementById(
 (player.xp % 100) + "%";
 
 saveGame();
-
+refreshLocations();
 }
 
 function gainXP(amount){
@@ -565,7 +708,119 @@ location.reload();
 }
 
 }
+function startLocation(location){
 
+const missions = {
+
+station:{
+name:"Базалық станция",
+xp:100,
+coins:50
+},
+
+tower:{
+name:"Байланыс тірегі",
+xp:150,
+coins:75
+},
+
+server:{
+name:"Серверлік бөлме",
+xp:200,
+coins:100
+},
+
+datacenter:{
+name:"Деректер орталығы",
+xp:300,
+coins:150
+}
+
+};
+
+const mission = missions[location];
+
+if(
+player.completedLocations.includes(
+mission.name
+)
+){
+
+alert("✅ Локация аяқталған");
+
+return;
+
+}
+
+const start = confirm(
+mission.name +
+"\n\nБастау керек пе?"
+);
+
+if(!start) return;
+
+player.completedLocations.push(
+mission.name
+);
+
+player.xp += mission.xp;
+
+player.coins += mission.coins;
+
+checkLevel();
+
+updateUI();
+
+alert(
+"🏆 +" +
+mission.xp +
+" XP\n+" +
+mission.coins +
+" Coins"
+);
+
+}
+
+function refreshLocations(){
+
+const data = [
+
+["Базалық станция","stationStatus"],
+["Байланыс тірегі","towerStatus"],
+["Серверлік бөлме","serverStatus"],
+["Деректер орталығы","dcStatus"]
+
+];
+
+data.forEach(item=>{
+
+const name=item[0];
+const id=item[1];
+
+const el=
+document.getElementById(id);
+
+if(!el) return;
+
+if(
+player.completedLocations.includes(name)
+){
+
+el.innerHTML="✅ Аяқталды";
+
+el.style.background="#dcfce7";
+
+}else{
+
+el.innerHTML="🎯 Қолжетімді";
+
+el.style.background="#eef2ff";
+
+}
+
+});
+
+}
 updateUI();
 
 </script>
