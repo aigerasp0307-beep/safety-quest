@@ -828,7 +828,16 @@ el.style.background="#eef2ff";
 }
 
 });
+const progress =
+document.getElementById(
+"mapProgress"
+);
 
+if(progress){
+
+progress.innerText =
+player.completedLocations.length +
+" / 4 локация";
 }
 updateUI();
 
