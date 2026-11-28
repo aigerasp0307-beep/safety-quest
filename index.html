@@ -3,46 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Safety Quest</title>
+<title>Safety Quest: Аңызға айналған қауіпсіздік</title>
 
 <style>
-body{
+*{
     margin:0;
-    font-family:Segoe UI,sans-serif;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
     background:#0b1020;
     color:white;
 }
 
 header{
     background:linear-gradient(135deg,#00A0E3,#005AA9);
-    padding:25px;
+    padding:30px;
     text-align:center;
+    box-shadow:0 2px 15px rgba(0,0,0,0.4);
+}
+
+header h1{
+    font-size:2rem;
+}
+
+header p{
+    margin-top:8px;
 }
 
 .container{
-    max-width:1000px;
+    max-width:1100px;
     margin:auto;
     padding:20px;
 }
 
 .card{
     background:#182338;
-    padding:20px;
-    border-radius:15px;
+    padding:25px;
+    border-radius:18px;
     margin-bottom:20px;
 }
 
-button{
+.btn{
     background:#00A0E3;
     color:white;
     border:none;
     padding:12px 20px;
     border-radius:10px;
     cursor:pointer;
-    margin-top:10px;
+    margin-top:15px;
 }
 
-button:hover{
+.btn:hover{
     background:#00c8ff;
 }
 
@@ -50,11 +64,391 @@ button:hover{
     display:none;
 }
 
+.stats{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.stat{
+    background:#0f1728;
+    padding:15px;
+    border-radius:12px;
+    min-width:180px;
+}
+
+.xp-bar{
+    width:100%;
+    height:22px;
+    background:#2a3550;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.xp-fill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#00A0E3,#00ff9d);
+    transition:.4s;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;
+    margin-top:20px;
+}
+
 .risk{
     background:#24324f;
-    margin:10px 0;
+    padding:20px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+    text-align:center;
+}
+
+.risk:hover{
+    transform:translateY(-3px);
+}
+
+.found{
+    background:#0c8a54;
+}
+
+.option{
+    background:#24324f;
     padding:15px;
     border-radius:10px;
+    margin-top:12px;
     cursor:pointer;
 }
 
+.option:hover{
+    background:#00A0E3;
+}
+
+.badge{
+    background:#8b5a00;
+    padding:12px;
+    border-radius:12px;
+    margin-top:10px;
+}
+
+.library-card{
+    background:#24324f;
+    padding:15px;
+    border-radius:12px;
+    margin-top:10px;
+}
+
+.success{
+    color:#00ff95;
+    margin-top:15px;
+}
+
+.error{
+    color:orange;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛡 Safety Quest</h1>
+    <p>Аңызға айналған қауіпсіздік</p>
+</header>
+
+<div class="container">
+
+<div id="home" class="card">
+<h2>Қош келдіңіз!</h2>
+
+<p style="margin-top:15px;">
+«Қауіпсіздік ережені білу емес.
+Қауіпті бірінші болып көре білу».
+</p>
+
+<div class="stats">
+<div class="stat">
+<strong>Лауазым</strong><br>
+<span id="levelName">Электромонтер</span>
+</div>
+
+<div class="stat">
+<strong>XP</strong><br>
+<span id="xpText">0 / 100</span>
+</div>
+</div>
+
+<div class="xp-bar">
+<div id="xpFill" class="xp-fill"></div>
+</div>
+
+<button class="btn" onclick="startMission()">
+🚀 Миссияны бастау
+</button>
+
+<button class="btn" onclick="showLibrary()">
+📚 Қауіптер энциклопедиясы
+</button>
+
+</div>
+
+<div id="mission" class="card hidden">
+
+<h2>1-кезең: Қауіпті тап</h2>
+
+<p style="margin-top:10px;">
+Байланыс базалық станциясында қауіпті жағдайларды анықтаңыз.
+</p>
+
+<div class="grid">
+
+<div class="risk" onclick="findRisk(this)">⚡ Ашық электр қалқаны</div>
+
+<div class="risk" onclick="findRisk(this)">🧢 Каскасыз қызметкер</div>
+
+<div class="risk" onclick="findRisk(this)">🔌 Зақымдалған кабель</div>
+
+<div class="risk" onclick="findRisk(this)">🚧 Қоршаудың болмауы</div>
+
+</div>
+
+<div id="riskText" class="success"></div>
+
+</div>
+
+<div id="investigation" class="card hidden">
+
+<h2>2-кезең: Оқиғаны тергеу</h2>
+
+<p style="margin-top:15px;">
+Қызметкер тіректен құлап жарақат алды.
+</p>
+
+<p style="margin-top:15px;">
+Негізгі себеп қандай?
+</p>
+
+<div class="option" onclick="answerInvestigation(false)">Желдің күшеюі</div>
+
+<div class="option" onclick="answerInvestigation(true)">Сақтандыру белбеуін пайдаланбау</div>
+
+<div class="option" onclick="answerInvestigation(false)">Ауа райы</div>
+
+<div class="option" onclick="answerInvestigation(false)">Құралдың болмауы</div>
+
+<div id="investigationText"></div>
+
+</div>
+
+<div id="management" class="card hidden">
+
+<h2>3-кезең: Басқарушылық шешім</h2>
+
+<p style="margin-top:15px;">
+Оқиғаның қайталануын болдырмау үшін қандай шара қабылдайсыз?
+</p>
+
+<div class="option" onclick="finishMission(true)">
+Қосымша оқыту өткізу
+</div>
+
+<div class="option" onclick="finishMission(true)">
+Бақылауды күшейту
+</div>
+
+<div class="option" onclick="finishMission(true)">
+ЖҚҚ қолдануды міндеттеу
+</div>
+
+<div class="option" onclick="finishMission(false)">
+Тек ескерту жасау
+</div>
+
+<div id="managementText"></div>
+
+</div>
+
+<div id="achievement" class="card hidden">
+
+<h2>🏆 Жетістік ашылды</h2>
+
+<div class="badge">
+👁️ Зерек көз
+</div>
+
+<div class="badge">
+🔎 Тергеуші
+</div>
+
+<div class="badge">
+⭐ Болашақ қауіпсіздік көшбасшысы
+</div>
+
+<br>
+
+<button class="btn" onclick="goHome()">Басты бетке оралу</button>
+
+</div>
+
+<div id="library" class="card hidden">
+
+<h2>📚 Қауіптер энциклопедиясы</h2>
+
+<div class="library-card">
+<strong>Биіктіктен құлау</strong>
+<p>Алдын алу: сақтандыру жүйесі.</p>
+</div>
+
+<div class="library-card">
+<strong>Электр тогымен зақымдану</strong>
+<p>Алдын алу: кернеуді сөндіру және тексеру.</p>
+</div>
+
+<div class="library-card">
+<strong>Өрт қаупі</strong>
+<p>Алдын алу: техникалық бақылау.</p>
+</div>
+
+<button class="btn" onclick="goHome()">
+⬅ Артқа
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let xp = 0;
+let risks = 0;
+
+function addXP(value){
+
+xp += value;
+
+document.getElementById('xpText').innerText =
+xp + " / 100";
+
+document.getElementById('xpFill').style.width =
+Math.min(xp,100) + "%";
+
+if(xp >= 100){
+document.getElementById('levelName').innerText =
+"Электромеханик";
+}
+}
+
+function hideAll(){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('mission').classList.add('hidden');
+document.getElementById('investigation').classList.add('hidden');
+document.getElementById('management').classList.add('hidden');
+document.getElementById('achievement').classList.add('hidden');
+document.getElementById('library').classList.add('hidden');
+}
+
+function startMission(){
+hideAll();
+document.getElementById('mission').classList.remove('hidden');
+}
+
+function showLibrary(){
+hideAll();
+document.getElementById('library').classList.remove('hidden');
+}
+
+function goHome(){
+hideAll();
+document.getElementById('home').classList.remove('hidden');
+}
+
+function findRisk(item){
+
+if(item.classList.contains('found')) return;
+
+item.classList.add('found');
+
+risks++;
+
+addXP(10);
+
+document.getElementById('riskText').innerHTML =
+"✅ Қауіп анықталды! +10 XP";
+
+if(risks === 4){
+
+setTimeout(function(){
+
+hideAll();
+
+document.getElementById('investigation')
+.classList.remove('hidden');
+
+},1000);
+
+}
+}
+
+function answerInvestigation(correct){
+
+if(correct){
+
+addXP(50);
+
+document.getElementById('investigationText').innerHTML =
+"<div class='success'>✅ Дұрыс жауап! +50 XP</div>";
+
+setTimeout(function(){
+
+hideAll();
+
+document.getElementById('management')
+.classList.remove('hidden');
+
+},1000);
+
+}else{
+
+document.getElementById('investigationText').innerHTML =
+"<div class='error'>❌ Қате жауап</div>";
+
+}
+}
+
+function finishMission(correct){
+
+if(correct){
+
+addXP(20);
+
+document.getElementById('managementText').innerHTML =
+"<div class='success'>🏆 Дұрыс шешім!</div>";
+
+setTimeout(function(){
+
+hideAll();
+
+document.getElementById('achievement')
+.classList.remove('hidden');
+
+},1000);
+
+}else{
+
+document.getElementById('managementText').innerHTML =
+"<div class='error'>❌ Бұл жеткіліксіз шара</div>";
+
+}
+}
+
+</script>
+
+</body>
+</html>
