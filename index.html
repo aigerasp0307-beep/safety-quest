@@ -437,6 +437,43 @@ fill:#475569;
 cursor:pointer;
 
 }  
+  .progress-bar{
+
+width:100%;
+
+max-width:400px;
+
+height:18px;
+
+margin:15px auto;
+
+background:#e2e8f0;
+
+border-radius:40px;
+
+overflow:hidden;
+
+}
+
+.progress-fill{
+
+height:100%;
+
+width:0%;
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#7c3aed
+);
+
+border-radius:40px;
+
+transition:
+width .8s ease;
+
+}
 </style>
 </head>
 
@@ -663,9 +700,18 @@ onclick="startLocation('datacenter')" />
 0 / 4 локация
 </p>
 
-  <p id="mapPercent">
-0%
+<div class="progress-bar">
+
+<div id="progressFill"
+class="progress-fill">
+</div>
+
+</div>
+
+<p id="mapPercent">
+0% зерттелді
 </p>
+
 </div>
 Safety Quest 1.0 • Module 1
 
@@ -808,6 +854,30 @@ location.reload();
 }
 function startLocation(location){
 
+  const unlockOrder = {
+
+station: 0,
+tower: 1,
+server: 2,
+datacenter: 3
+
+};
+
+const index =
+unlockOrder[location];
+
+if(
+index >
+player.completedLocations.length
+){
+
+alert(
+"🔒 Алдымен алдыңғы локацияны аяқтаңыз"
+);
+
+return;
+
+}
 const missions = {
 
 station:{
@@ -900,6 +970,30 @@ document.getElementById(id);
 
 if(!el) return;
 
+const order = {
+
+"Базалық станция":0,
+"Байланыс тірегі":1,
+"Серверлік бөлме":2,
+"Деректер орталығы":3
+
+};
+
+if(
+order[name] >
+player.completedLocations.length
+){
+
+el.innerHTML =
+"🔒 Жабық";
+
+el.style.background =
+"#e2e8f0";
+
+return;
+
+}
+  
 if(
 player.completedLocations.includes(name)
 ){
@@ -938,6 +1032,17 @@ player.completedLocations.length
 / 4 * 100
 );
 
+  const fill =
+document.getElementById(
+"progressFill"
+);
+
+if(fill){
+
+fill.style.width =
+percent + "%";
+
+}
 const percentElement =
 document.getElementById(
 "mapPercent"
