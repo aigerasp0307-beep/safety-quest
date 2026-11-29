@@ -306,20 +306,67 @@ font-size:38px;
 
 <div class="container">
 
-<div class="hero">
-<h1>🛡 Safety Quest</h1>
-<p>Цифровая платформа развития культуры безопасности</p>
-<p>Линейно-кабельный цех (ЛКЦ)</p>
-</div>
-
-<div class="grid">
-
 <div class="card">
 
-<div class="profile">
+<h2 class="section-title">
+🛠 Выберите выполняемые работы
+</h2>
 
-<div class="avatar">
-👷
+<div class="works-list">
+
+<label>
+<input type="checkbox" value="confined">
+🕳 Работы в колодцах связи
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" value="electrical">
+⚡ Электробезопасность
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" value="excavation">
+🚧 Земляные работы
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" value="loading">
+📦 Разгрузочно-погрузочные работы
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" value="poles">
+🗼 Монтаж и демонтаж опор
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" value="fiber">
+🔥 Монтаж и сварка ВОЛС
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" value="emergency">
+🚨 Аварийно-восстановительные работы
+</label>
+
+</div>
+
+<button onclick="buildRoute()">
+🎯 Сформировать маршрут
+</button>
+
 </div>
 
 <div>
@@ -450,6 +497,20 @@ class="save-status">
 
 <h2 class="section-title">
 📚 История обучения
+  <div class="card">
+
+<h2 class="section-title">
+🛤 Персональный маршрут
+</h2>
+
+<div id="routeContainer">
+
+Выберите виды работ
+для формирования маршрута
+
+</div>
+
+</div>
 </h2>
 
 <div id="history">
@@ -471,6 +532,8 @@ const defaultPlayer = {
 xp:0,
 coins:0,
 progress:0,
+
+selectedWorks:[],
 
 completedMissions:[],
 
@@ -547,8 +610,75 @@ player.progress + "%";
 updateAchievements();
 
 updateHistory();
+renderRoute();
+  function buildRoute(){
+
+let works =
+document.querySelectorAll(
+'input[type="checkbox"]:checked'
+);
+
+player.selectedWorks = [];
+
+works.forEach(item=>{
+
+player.selectedWorks.push(
+item.value
+);
+
+});
+
+renderRoute();
 
 saveData();
+
+}
+saveData();
+  function renderRoute(){
+
+const container =
+document.getElementById(
+"routeContainer"
+);
+
+if(
+player.selectedWorks.length === 0
+){
+
+container.innerHTML =
+"Выберите виды работ";
+
+return;
+
+}
+
+let html = `
+
+<div class="achievement">
+
+✅ Базовая безопасность
+
+</div>
+
+`;
+
+player.selectedWorks.forEach(work=>{
+
+html += `
+
+<div class="achievement">
+
+🎯 ${workModules[work]}
+
+</div>
+
+`;
+
+});
+
+container.innerHTML = html;
+
+}
 
 }
 
@@ -624,7 +754,30 @@ player.progress + 10
 );
 
 saveData();
+const workModules = {
 
+confined:
+"🕳 Работы в колодцах связи",
+
+electrical:
+"⚡ Электробезопасность",
+
+excavation:
+"🚧 Земляные работы",
+
+loading:
+"📦 Разгрузочно-погрузочные работы",
+
+poles:
+"🗼 Монтаж и демонтаж опор",
+
+fiber:
+"🔥 Монтаж и сварка ВОЛС",
+
+emergency:
+"🚨 Аварийно-восстановительные работы"
+
+};
 updateUI();
 
 }
