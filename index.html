@@ -301,6 +301,97 @@ font-size:14px;
 
 }
 
+.department-grid{
+
+display:grid;
+
+grid-template-columns:
+1fr 1fr;
+
+gap:25px;
+
+margin-top:30px;
+
+}
+
+.department-card{
+
+padding:30px;
+
+border-radius:25px;
+
+background:
+linear-gradient(
+135deg,
+#eff6ff,
+#f5f3ff
+);
+
+text-align:center;
+
+transition:.3s;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.department-card:hover{
+
+transform:
+translateY(-5px);
+
+}
+
+.department-icon{
+
+font-size:60px;
+
+margin-bottom:20px;
+
+}
+
+.department-card h2{
+
+margin-bottom:15px;
+
+color:#4338ca;
+
+}
+
+.department-card p{
+
+line-height:1.6;
+
+color:#475569;
+
+margin-bottom:20px;
+
+}
+
+.select-button{
+
+padding:14px 30px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+font-weight:700;
+
+color:white;
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#7c3aed
+);
+
+}
+
 </style>
 
 </head>
@@ -443,12 +534,99 @@ answer.style.display = "block";
 
 function nextStep(){
 
-alert(
-"Келесі кезең: Бөлімшені таңдау"
-);
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<div class="logo">
+🏢
+</div>
+
+<h1>
+Бөлімшені таңдаңыз
+</h1>
+
+<p class="subtitle">
+
+Сіз жұмыс істейтін бөлімшені таңдаңыз
+
+</p>
+
+<div class="department-grid">
+
+<div class="department-card">
+
+<div class="department-icon">
+🌐
+</div>
+
+<h2>
+ЖЖТҚКО
+</h2>
+
+<p>
+
+Жергілікті желілерге
+техникалық қызмет көрсету орталығы
+
+</p>
+
+<button
+class="select-button"
+onclick="selectDepartment('ЖЖТҚКО')">
+
+Таңдау
+
+</button>
+
+</div>
+
+<div class="department-card">
+
+<div class="department-icon">
+⚡
+</div>
+
+<h2>
+ЭКТО
+</h2>
+
+<p>
+
+Энергетика және
+климаттық техника орталығы
+
+</p>
+
+<button
+class="select-button"
+onclick="selectDepartment('ЭКТО')">
+
+Таңдау
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
 
 }
 
+  function selectDepartment(department){
+
+alert(
+
+department +
+" бөлімшесі таңдалды. Келесі кезеңде қызметкер кабинеті ашылады."
+
+);
+
+}
+  
 </script>
 
 </body>
