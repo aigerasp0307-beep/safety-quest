@@ -530,6 +530,61 @@ box-shadow:
 
 }
 
+ .xp-card{
+
+background:
+linear-gradient(
+135deg,
+#dbeafe,
+#c7d2fe
+);
+
+}
+
+.coins-card{
+
+background:
+linear-gradient(
+135deg,
+#fef3c7,
+#fde68a
+);
+
+}
+
+.achievement-card{
+
+background:
+linear-gradient(
+135deg,
+#ede9fe,
+#ddd6fe
+);
+
+}
+
+.mission-card{
+
+background:
+linear-gradient(
+135deg,
+#dcfce7,
+#bbf7d0
+);
+
+}
+
+.profile-item:hover{
+
+transform:
+translateY(-8px)
+scale(1.03);
+
+box-shadow:
+0 15px 35px rgba(79,70,229,.20);
+
+} 
+  
 .back-button{
 
 background:
@@ -565,15 +620,7 @@ margin-bottom:20px;
 
 <div class="card">
 
-  <button
-class="back-button"
-onclick="nextStep()">
-
-⬅ Артқа
-
-</button>
-
-<div class="logo">
+ <div class="logo">
 🛡️
 </div>
 
@@ -709,6 +756,14 @@ document.querySelector(".container").innerHTML = `
 
 <div class="card">
 
+<button
+class="back-button"
+onclick="location.reload()">
+
+⬅ Артқа
+
+</button>
+
 <div class="logo">
 🏢
 </div>
@@ -793,6 +848,14 @@ document.querySelector(".container").innerHTML = `
 
 <div class="card">
 
+<button
+class="back-button"
+onclick="nextStep()">
+
+⬅ Артқа
+
+</button>
+
 <div class="logo">
 👤
 </div>
@@ -818,17 +881,17 @@ document.querySelector(".container").innerHTML = `
 
 <div class="profile-grid">
 
-<div class="profile-item">
+<div class="profile-item xp-card">
 <div class="profile-number">0</div>
 <div>📈 XP</div>
 </div>
 
-<div class="profile-item">
+<div class="profile-item coins-card">
 <div class="profile-number">0</div>
 <div>🪙 Coins</div>
 </div>
 
-<div class="profile-item">
+<div class="profile-item achievement-card">
 <div class="profile-number">0</div>
 <div>🏆 Жетістіктер</div>
 </div>
