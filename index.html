@@ -300,6 +300,44 @@ font-size:38px;
 
 }
 
+  #missionCard{
+
+margin-top:25px;
+
+}
+
+.answers{
+
+display:flex;
+flex-direction:column;
+
+gap:12px;
+
+margin-top:20px;
+
+}
+
+.answers button{
+
+background:white;
+
+border:2px solid #e2e8f0;
+
+color:#1e293b;
+
+padding:15px;
+
+border-radius:16px;
+
+text-align:left;
+
+}
+
+.answers button:hover{
+
+border-color:#2563eb;
+
+}
 </style>
 </head>
 <body>
@@ -525,6 +563,33 @@ class="save-status">
 
 </div>
 
+  <div class="card" id="missionCard">
+
+<h2 class="section-title">
+🕳 Миссия: Допуск в колодец связи
+</h2>
+
+<div id="missionContent">
+
+<h2>🕳 Допуск в колодец связи</h2>
+
+<p>
+Роль: 👨‍💼 Производитель работ
+</p>
+
+<p>
+Цель:
+Организовать безопасный допуск бригады
+к аварийно-восстановительным работам.
+</p>
+
+<button onclick="startMission()">
+▶ Начать миссию
+</button>
+
+</div>
+
+</div>
 <script>
 
 const defaultPlayer = {
@@ -778,6 +843,57 @@ emergency:
 "🚨 Аварийно-восстановительные работы"
 
 };
+  const missionQuestions = [
+
+{
+
+question:
+"Что необходимо сделать до спуска в колодец связи?",
+
+answers:[
+"Начать работу",
+"Проверить газовоздушную среду",
+"Сразу спуститься",
+"Подготовить инструмент"
+],
+
+correct:1
+
+},
+
+{
+
+question:
+"Обнаружен кабель с поврежденной оболочкой. Можно ли допускать работников?",
+
+answers:[
+"Да",
+"Да, если работа срочная",
+"Нет",
+"Да, при использовании СИЗ"
+],
+
+correct:2
+
+},
+
+{
+
+question:
+"Кто должен подтвердить безопасность поврежденного кабеля?",
+
+answers:[
+"Производитель работ",
+"Исполнитель",
+"Владелец кабеля (электроустановки)",
+"Наблюдающий"
+],
+
+correct:2
+
+}
+
+];
 updateUI();
 
 }
