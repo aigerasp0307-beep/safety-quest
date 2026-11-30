@@ -437,7 +437,12 @@ margin-bottom:30px;
 
 .profile-item{
 
-background:white;
+background:
+linear-gradient(
+135deg,
+#dbeafe,
+#eef2ff
+);
 
 padding:20px;
 
@@ -450,6 +455,17 @@ box-shadow:
 
 }
 
+  .profile-item:hover{
+
+transform:
+translateY(-8px)
+scale(1.03);
+
+box-shadow:
+0 15px 35px rgba(79,70,229,.25);
+
+}
+  
 .profile-number{
 
 font-size:34px;
@@ -513,6 +529,31 @@ box-shadow:
 0 6px 20px rgba(0,0,0,.08);
 
 }
+
+.back-button{
+
+background:
+linear-gradient(
+90deg,
+#64748b,
+#475569
+);
+
+padding:12px 24px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+color:white;
+
+font-weight:700;
+
+margin-bottom:20px;
+
+}
   
 </style>
 
@@ -523,6 +564,14 @@ box-shadow:
 <div class="container">
 
 <div class="card">
+
+  <button
+class="back-button"
+onclick="nextStep()">
+
+⬅ Артқа
+
+</button>
 
 <div class="logo">
 🛡️
