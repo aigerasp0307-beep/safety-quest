@@ -609,6 +609,69 @@ font-weight:700;
 margin-bottom:20px;
 
 }
+
+.works-grid{
+
+display:grid;
+
+gap:18px;
+
+margin-top:30px;
+
+}
+
+.work-card{
+
+padding:22px;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+135deg,
+#eef2ff,
+#eff6ff
+);
+
+box-shadow:
+0 6px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.work-card:hover{
+
+transform:
+translateY(-4px);
+
+}
+
+.work-checkbox{
+
+width:20px;
+
+height:20px;
+
+margin-right:12px;
+
+cursor:pointer;
+
+}
+
+.work-card label{
+
+display:flex;
+
+align-items:center;
+
+font-size:18px;
+
+font-weight:600;
+
+cursor:pointer;
+
+}
   
 </style>
 
@@ -945,9 +1008,127 @@ onclick="showWorkTypes('${department}')">
 
 function showWorkTypes(department){
 
+let workList = [];
+
+if(department === "ЖЖТҚКО"){
+
+workList = [
+
+"🕳 Байланыс құдықтарындағы жұмыстар",
+
+"⚡ Электр қауіпсіздігі",
+
+"🚧 Жер жұмыстары",
+
+"📦 Тиеу-түсіру жұмыстары",
+
+"🗼 Тіректерді монтаждау және демонтаждау",
+
+"🔥 ТОБЖ монтаждау және дәнекерлеу",
+
+"🚨 Апаттық-қалпына келтіру жұмыстары"
+
+];
+
+}else{
+
+workList = [
+
+"⚡ Кернеуі бар электр қондырғыларындағы жұмыстар",
+
+"🔌 Электрмен қоректендіру жүйелерін монтаждау және демонтаждау",
+
+"⚙️ АВР шкафтарына техникалық қызмет көрсету",
+
+"🔋 Аккумуляторлық батареяларға қызмет көрсету",
+
+"⚡ 0,4 кВ тарату құрылғыларындағы жұмыстар",
+
+"💡 Жарықтандыру жүйелерін жөндеу және қызмет көрсету",
+
+"⚙️ Дизель-генераторлық қондырғыларға қызмет көрсету"
+
+];
+
+}
+
+let worksHTML = "";
+
+workList.forEach(work=>{
+
+worksHTML += `
+
+<div class="work-card">
+
+<label>
+
+<input
+type="checkbox"
+class="work-checkbox">
+
+${work}
+
+</label>
+
+</div>
+
+`;
+
+});
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<button
+class="back-button"
+onclick="selectDepartment('${department}')">
+
+⬅ Артқа
+
+</button>
+
+<div class="logo">
+🛠
+</div>
+
+<h1>
+Жұмыс түрлерін таңдау
+</h1>
+
+<p class="subtitle">
+
+${department}
+
+</p>
+
+<div class="works-grid">
+
+${worksHTML}
+
+</div>
+
+<button
+class="start-button"
+onclick="buildLearningPath('${department}')">
+
+🎯 Оқу бағытын құру
+
+</button>
+
+</div>
+
+`;
+
+}
+
+  function buildLearningPath(department){
+
 alert(
+
 department +
-" бөлімшесіне арналған жұмыс түрлері келесі этапта ашылады."
+" үшін оқу бағытын құру келесі этапта қосылады."
+
 );
 
 }
