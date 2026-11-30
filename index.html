@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Safety Quest | Личный кабинет ЛКЦ</title>
+<title>Safety Quest</title>
 
 <style>
 
@@ -15,55 +15,56 @@ box-sizing:border-box;
 font-family:'Segoe UI',sans-serif;
 }
 
-:root{
---primary:#2563eb;
---secondary:#7c3aed;
---success:#22c55e;
---warning:#f59e0b;
---danger:#ef4444;
-
---bg:#f8fbff;
---card:#ffffff;
-
---text:#1e293b;
---muted:#64748b;
-}
-
 body{
-
-background:
-radial-gradient(circle at top left,#dbeafe 0%,transparent 30%),
-radial-gradient(circle at bottom right,#ede9fe 0%,transparent 35%),
-linear-gradient(135deg,#f8fbff,#f5f3ff);
-
-color:var(--text);
 
 min-height:100vh;
 
-padding:30px;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#dbeafe,
+#ede9fe
+);
+
+padding:20px;
 
 }
 
-.container{
+.card{
 
-max-width:1200px;
-margin:auto;
+width:100%;
+max-width:900px;
 
-}
+background:white;
 
-.hero{
+padding:50px;
+
+border-radius:30px;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,.1);
 
 text-align:center;
 
-margin-bottom:30px;
+}
+
+.logo{
+
+font-size:70px;
+
+margin-bottom:20px;
 
 }
 
-.hero h1{
+h1{
 
 font-size:56px;
 
-font-weight:800;
+margin-bottom:15px;
 
 background:
 linear-gradient(
@@ -77,181 +78,53 @@ linear-gradient(
 
 }
 
-.hero p{
+.subtitle{
 
-margin-top:12px;
-color:var(--muted);
+font-size:22px;
 
-}
+color:#475569;
 
-.grid{
-
-display:grid;
-
-grid-template-columns:
-1fr 1fr;
-
-gap:25px;
+margin-bottom:35px;
 
 }
 
-.card{
+.info{
 
-background:white;
+background:#f8fafc;
 
 padding:25px;
 
-border-radius:24px;
+border-radius:20px;
 
-box-shadow:
-0 10px 30px rgba(0,0,0,.08);
+text-align:left;
 
-}
+line-height:1.8;
 
-.profile{
-
-display:flex;
-align-items:center;
-gap:20px;
+margin-bottom:30px;
 
 }
 
-.avatar{
-
-width:90px;
-height:90px;
-
-border-radius:50%;
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-font-size:42px;
-
-background:
-linear-gradient(
-135deg,
-#2563eb,
-#7c3aed
-);
-
-color:white;
-
-}
-
-.section-title{
-
-font-size:24px;
-font-weight:700;
+.info h3{
 
 margin-bottom:15px;
 
 }
 
-.stat-grid{
-
-display:grid;
-
-grid-template-columns:
-repeat(2,1fr);
-
-gap:15px;
-
-margin-top:15px;
-
-}
-
-.stat{
-
-background:#f8fafc;
-
-padding:15px;
-
-border-radius:16px;
-
-text-align:center;
-
-}
-
-.stat-value{
-
-font-size:28px;
-
-font-weight:700;
-
-}
-
-.progress-bar{
-
-height:18px;
-
-background:#e2e8f0;
-
-border-radius:30px;
-
-overflow:hidden;
-
-margin-top:15px;
-
-}
-
-.progress-fill{
-
-height:100%;
-
-width:0;
-
-transition:.6s;
-
-background:
-linear-gradient(
-90deg,
-#2563eb,
-#7c3aed
-);
-
-}
-
-.achievement{
-
-padding:12px;
-
-margin-bottom:10px;
-
-background:#f8fafc;
-
-border-radius:12px;
-
-}
-
-.passport{
-
-background:
-linear-gradient(
-135deg,
-#dbeafe,
-#ede9fe
-);
-
-}
-
 button{
 
-padding:12px 18px;
+padding:16px 30px;
 
 border:none;
 
-border-radius:12px;
+border-radius:16px;
 
 cursor:pointer;
 
-font-weight:600;
+font-size:18px;
+
+font-weight:700;
 
 color:white;
-
-margin-right:10px;
-margin-top:10px;
 
 background:
 linear-gradient(
@@ -268,472 +141,209 @@ opacity:.9;
 
 }
 
-.save-status{
-
-margin-top:15px;
-
-color:#166534;
-
-background:#dcfce7;
-
-padding:10px;
-
-border-radius:12px;
-
-font-size:14px;
-
-}
-
-@media(max-width:768px){
-
-.grid{
-
-grid-template-columns:1fr;
-
-}
-
-.hero h1{
-
-font-size:38px;
-
-}
-
-}
-
-  #missionCard{
-
-margin-top:25px;
-
-}
-
-.answers{
-
-display:flex;
-flex-direction:column;
-
-gap:12px;
-
-margin-top:20px;
-
-}
-
-.answers button{
-
-background:white;
-
-border:2px solid #e2e8f0;
-
-color:#1e293b;
-
-padding:15px;
-
-border-radius:16px;
-
-text-align:left;
-
-}
-
-.answers button:hover{
-
-border-color:#2563eb;
-
-}
 </style>
+
 </head>
+
 <body>
+
+<div class="card">
+
+<div class="logo">
+🛡️
+</div>
+
+<h1>
+Safety Quest
+</h1>
+
+<p class="subtitle">
+
+Қауіпсіздік мәдениетін дамытуға арналған
+цифрлық оқу платформасы
+
+</p>
+
+<div class="info">
+
+<h3>
+Қош келдіңіз!
+</h3>
+
+<p>
+
+Safety Quest платформасы
+Линиялы-кабельдік цех қызметкерлеріне
+өндірістік қауіптерді тануға,
+тәуекелдерді бағалауға
+және дұрыс шешім қабылдауға көмектеседі.
+
+</p>
+
+<br>
+
+<p>
+
+Сіз нақты өндірістік жағдайларды
+талдайсыз,
+миссияларды орындайсыз,
+тәжірибелік дағдыларыңызды дамытасыз
+және жеке қауіпсіздік паспортын қалыптастырасыз.
+
+</p>
+
+</div>
+
+<button onclick="nextScreen()">
+
+🚀 Бастау
+
+</button>
+
+</div>
+
+<script>
+
+function nextScreen(){
+
+document.body.innerHTML = `
 
 <div class="container">
 
 <div class="card">
 
 <h2 class="section-title">
-🛠 Выберите выполняемые работы
+
+🛠 Орындайтын жұмыстарды таңдаңыз
+
 </h2>
 
 <div class="works-list">
 
 <label>
+
 <input type="checkbox" value="confined">
-🕳 Работы в колодцах связи
+
+🕳 Байланыс құдықтарындағы жұмыстар
+
 </label>
 
 <br><br>
 
 <label>
+
 <input type="checkbox" value="electrical">
-⚡ Электробезопасность
+
+⚡ Электр қауіпсіздігі
+
 </label>
 
 <br><br>
 
 <label>
+
 <input type="checkbox" value="excavation">
-🚧 Земляные работы
+
+🚧 Жер жұмыстары
+
 </label>
 
 <br><br>
 
 <label>
+
 <input type="checkbox" value="loading">
-📦 Разгрузочно-погрузочные работы
+
+📦 Тиеу-түсіру жұмыстары
+
 </label>
 
 <br><br>
 
 <label>
+
 <input type="checkbox" value="poles">
-🗼 Монтаж и демонтаж опор
+
+🗼 Тіректерді монтаждау және демонтаждау
+
 </label>
 
 <br><br>
 
 <label>
+
 <input type="checkbox" value="fiber">
-🔥 Монтаж и сварка ВОЛС
+
+🔥 ВОЛС монтаждау және дәнекерлеу
+
 </label>
 
 <br><br>
 
 <label>
+
 <input type="checkbox" value="emergency">
-🚨 Аварийно-восстановительные работы
+
+🚨 Апаттық-қалпына келтіру жұмыстары
+
 </label>
 
 </div>
+
+<br>
 
 <button onclick="buildRoute()">
-🎯 Сформировать маршрут
+
+🎯 Бағытты құру
+
 </button>
 
 </div>
 
-<div>
-
-<h2 id="employeeName">
-Сотрудник ЛКЦ
-</h2>
-
-<p>
-Подразделение:
-<strong>ЛКЦ</strong>
-</p>
-
-</div>
-
-</div>
-
-<div class="stat-grid">
-
-<div class="stat">
-<div id="xpValue" class="stat-value">0</div>
-<div>XP</div>
-</div>
-
-<div class="stat">
-<div id="coinValue" class="stat-value">0</div>
-<div>Coins</div>
-</div>
-
-<div class="stat">
-<div id="missionValue" class="stat-value">0</div>
-<div>Миссии</div>
-</div>
-
-<div class="stat">
-<div id="achievementValue" class="stat-value">0</div>
-<div>Достижения</div>
-</div>
-
-</div>
-
-<h3 style="margin-top:25px;">
-📈 Прогресс обучения
-</h3>
-
-<div class="progress-bar">
-
-<div
-id="progressFill"
-class="progress-fill">
-</div>
-
-</div>
-
-<p id="progressText"
-style="margin-top:10px;">
-0%
-</p>
-
-<button onclick="addXP()">
-+50 XP
-</button>
-
-<button onclick="completeMission()">
-Завершить миссию
-</button>
-
-<button onclick="resetProgress()">
-Сброс
-</button>
-
-<div
-id="saveStatus"
-class="save-status">
-✅ Прогресс сохранён
-</div>
-
-</div>
-
-<div class="card passport">
-
-<h2 class="section-title">
-🪪 Паспорт безопасности
-</h2>
-
-<p>
-Подразделение: ЛКЦ
-</p>
-
-<p>
-Статус:
-Активный участник
-</p>
-
-<p>
-Пройдено модулей:
-<span id="passportMissions">
-0
-</span>
-</p>
-
-<p>
-Общий прогресс:
-<span id="passportProgress">
-0%
-</span>
-</p>
-
-</div>
-
-<div class="card">
-
-<h2 class="section-title">
-🏆 Достижения
-</h2>
-
-<div id="achievements">
-
-<div class="achievement">
-🔒 Первое достижение
-</div>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2 class="section-title">
-📚 История обучения
-  <div class="card">
-
-<h2 class="section-title">
-🛤 Персональный маршрут
-</h2>
-
-<div id="routeContainer">
-
-Выберите виды работ
-для формирования маршрута
-
-</div>
-
-</div>
-</h2>
-
-<div id="history">
-
-Пока нет завершённых миссий
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-  <div class="card" id="missionCard">
-
-<h2 class="section-title">
-🕳 Миссия: Допуск в колодец связи
-</h2>
-
-<div id="missionContent">
-
-<h2>🕳 Допуск в колодец связи</h2>
-
-<p>
-Роль: 👨‍💼 Производитель работ
-</p>
-
-<p>
-Цель:
-Организовать безопасный допуск бригады
-к аварийно-восстановительным работам.
-</p>
-
-<button onclick="startMission()">
-▶ Начать миссию
-</button>
-
-</div>
-
-</div>
-<script>
-
-const defaultPlayer = {
-
-xp:0,
-coins:0,
-progress:0,
-
-selectedWorks:[],
-
-completedMissions:[],
-
-achievements:[],
-
-history:[]
-
-};
-
-let player =
-JSON.parse(
-localStorage.getItem(
-"safetyquest_lkc"
-)
-) || defaultPlayer;
-
-function saveData(){
-
-localStorage.setItem(
-"safetyquest_lkc",
-JSON.stringify(player)
-);
-
-document.getElementById(
-"saveStatus"
-).innerText =
-"✅ Сохранено: " +
-new Date().toLocaleTimeString();
-
-}
-
-function updateUI(){
-
-document.getElementById(
-"xpValue"
-).innerText =
-player.xp;
-
-document.getElementById(
-"coinValue"
-).innerText =
-player.coins;
-
-document.getElementById(
-"missionValue"
-).innerText =
-player.completedMissions.length;
-
-document.getElementById(
-"achievementValue"
-).innerText =
-player.achievements.length;
-
-document.getElementById(
-"progressText"
-).innerText =
-player.progress + "%";
-
-document.getElementById(
-"passportProgress"
-).innerText =
-player.progress + "%";
-
-document.getElementById(
-"passportMissions"
-).innerText =
-player.completedMissions.length;
-
-document.getElementById(
-"progressFill"
-).style.width =
-player.progress + "%";
-
-updateAchievements();
-
-updateHistory();
-renderRoute();
-  function buildRoute(){
-
-let works =
-document.querySelectorAll(
-'input[type="checkbox"]:checked'
-);
-
-player.selectedWorks = [];
-
-works.forEach(item=>{
-
-player.selectedWorks.push(
-item.value
-);
-
-});
-
-renderRoute();
-
-saveData();
-
-}
-saveData();
-  function renderRoute(){
-
-const container =
-document.getElementById(
-"routeContainer"
-);
-
-if(
-player.selectedWorks.length === 0
-){
-
-container.innerHTML =
-"Выберите виды работ";
-
-return;
-
-}
-
-let html = `
-
-<div class="achievement">
-
-✅ Базовая безопасность
+<div id="routeContainer"></div>
 
 </div>
 
 `;
 
-player.selectedWorks.forEach(work=>{
+}
+function buildRoute(){
+
+const works =
+document.querySelectorAll(
+'input[type="checkbox"]:checked'
+);
+
+let html = `
+
+<div class="card"
+style="margin-top:20px;">
+
+<h2>
+
+🛤 Менің оқу бағытым
+
+</h2>
+
+<br>
+
+<div class="achievement">
+
+✅ Қауіпсіздік негіздері
+
+</div>
+
+`;
+
+works.forEach(item=>{
+
+let title = item.parentElement.innerText;
 
 html += `
 
 <div class="achievement">
 
-🎯 ${workModules[work]}
+🎯 ${title}
 
 </div>
 
@@ -741,224 +351,49 @@ html += `
 
 });
 
-container.innerHTML = html;
+html += `
 
-}
+<br>
 
-}
+<button onclick="startTraining()">
 
-function updateAchievements(){
+🚀 Оқуды бастау
 
-const block =
-document.getElementById(
-"achievements"
-);
+</button>
 
-if(
-player.achievements.length === 0
-){
-
-block.innerHTML = `
-<div class="achievement">
-🔒 Пока нет достижений
 </div>
+
 `;
 
-return;
-
-}
-
-block.innerHTML =
-player.achievements
-.map(a => `
-<div class="achievement">
-🏆 ${a}
-</div>
-`)
-.join('');
-
-}
-
-function updateHistory(){
-
-const block =
 document.getElementById(
-"history"
-);
-
-if(
-player.history.length === 0
-){
-
-block.innerHTML =
-"Пока нет завершённых миссий";
-
-return;
+"routeContainer"
+).innerHTML = html;
 
 }
+function startTraining(){
 
-block.innerHTML =
-player.history
-.map(item => `
-<div class="achievement">
-✅ ${item}
-</div>
-`)
-.join('');
+alert(
 
-}
-
-function addXP(){
-
-player.xp += 50;
-
-player.progress =
-Math.min(
-100,
-player.progress + 10
-);
-
-saveData();
-const workModules = {
-
-confined:
-"🕳 Работы в колодцах связи",
-
-electrical:
-"⚡ Электробезопасность",
-
-excavation:
-"🚧 Земляные работы",
-
-loading:
-"📦 Разгрузочно-погрузочные работы",
-
-poles:
-"🗼 Монтаж и демонтаж опор",
-
-fiber:
-"🔥 Монтаж и сварка ВОЛС",
-
-emergency:
-"🚨 Аварийно-восстановительные работы"
-
-};
-  const missionQuestions = [
-
-{
-
-question:
-"Что необходимо сделать до спуска в колодец связи?",
-
-answers:[
-"Начать работу",
-"Проверить газовоздушную среду",
-"Сразу спуститься",
-"Подготовить инструмент"
-],
-
-correct:1
-
-},
-
-{
-
-question:
-"Обнаружен кабель с поврежденной оболочкой. Можно ли допускать работников?",
-
-answers:[
-"Да",
-"Да, если работа срочная",
-"Нет",
-"Да, при использовании СИЗ"
-],
-
-correct:2
-
-},
-
-{
-
-question:
-"Кто должен подтвердить безопасность поврежденного кабеля?",
-
-answers:[
-"Производитель работ",
-"Исполнитель",
-"Владелец кабеля (электроустановки)",
-"Наблюдающий"
-],
-
-correct:2
-
-}
-
-];
-updateUI();
-
-}
-
-function completeMission(){
-
-player.xp += 150;
-
-player.coins += 75;
-
-player.progress =
-Math.min(
-100,
-player.progress + 20
-);
-
-player.completedMissions.push(
-"Допуск в колодец связи"
-);
-
-player.history.push(
-
-"Допуск в колодец связи"
+"Этап 3-те нақты оқу модульдері мен миссиялар ашылады."
 
 );
 
-if(
-!player.achievements.includes(
-"Безопасный допуск"
-)
-){
-
-player.achievements.push(
-"Безопасный допуск"
-);
-
-}
-
-saveData();
-
-updateUI();
-
-}
-
-function resetProgress(){
-
-if(
-confirm(
-"Сбросить прогресс?"
-)
-){
-
-localStorage.removeItem(
-"safetyquest_lkc"
-);
-
-location.reload();
-
-}
-
-}
-
-updateUI();
-
+}  
 </script>
 
 </body>
 </html>
+
+🕳 Байланыс құдықтары
+
+⚡ Электр қауіпсіздігі
+
+🚧 Жер жұмыстары
+
+📦 Тиеу-түсіру
+
+🗼 Тіректер
+
+🔥 ВОЛС
+
+🚨 АҚЖ
