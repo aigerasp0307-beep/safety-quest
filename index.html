@@ -705,7 +705,63 @@ transform:
 translateX(5px);
 
 }
-  
+
+.mission-card{
+
+padding:24px;
+
+margin-bottom:18px;
+
+border-radius:20px;
+
+background:
+linear-gradient(
+135deg,
+#eef2ff,
+#f8fafc
+);
+
+box-shadow:
+0 6px 20px rgba(0,0,0,.08);
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+.mission-title{
+
+font-size:18px;
+
+font-weight:700;
+
+}
+
+.mission-btn{
+
+padding:12px 24px;
+
+border:none;
+
+border-radius:14px;
+
+cursor:pointer;
+
+color:white;
+
+font-weight:700;
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#7c3aed
+);
+
+}
 </style>
 
 </head>
@@ -1264,18 +1320,174 @@ onclick="showMissions('${department}')">
 
 }
 
-  function showMissions(department){
+function showMissions(department){
+
+let missions = [];
+
+if(department === "ЖЖТҚКО"){
+
+missions = [
+
+"🕳 Байланыс құдығына қауіпсіз кіру",
+
+"🚧 Жер қазу жұмыстарындағы қауіптер",
+
+"📡 Биіктіктегі жұмыстар қауіпсіздігі",
+
+"🔥 ТОБЖ монтаждау кезінде қауіпсіз жұмыс"
+
+];
+
+}else{
+
+missions = [
+
+"⚡ 0,4 кВ тарату құрылғысында қауіпсіз жұмыс",
+
+"⚙️ АВР шкафына техникалық қызмет көрсету",
+
+"🔋 Аккумуляторлық батареяларға қызмет көрсету",
+
+"⚙️ Дизель-генераторлық қондырғыны пайдалану"
+
+];
+
+}
+
+let missionHTML = "";
+
+missions.forEach((mission,index)=>{
+
+missionHTML += `
+
+<div class="mission-card">
+
+<div class="mission-title">
+
+${mission}
+
+</div>
+
+<button
+class="mission-btn"
+onclick="startMission(${index},'${department}')">
+
+▶ Бастау
+
+</button>
+
+</div>
+
+`;
+
+});
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<button
+class="back-button"
+onclick="showWorkTypes('${department}')">
+
+⬅ Артқа
+
+</button>
+
+<div class="logo">
+🎯
+</div>
+
+<h1>
+
+Белсенді миссиялар
+
+</h1>
+
+<p class="subtitle">
+
+Орындауға қолжетімді миссиялар
+
+</p>
+
+${missionHTML}
+
+</div>
+
+`;
+
+}
+
+function startMission(index,department){
+
+if(department === "ЖЖТҚКО"){
+
+showWellMission();
+
+}else{
 
 alert(
-
-department +
-" миссиялары келесі этапта қосылады."
-
+"ЭКТО миссиялары кейінгі этапта қосылады."
 );
 
 }
 
-  
+}
+
+  function showWellMission(){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<div class="logo">
+🕳
+</div>
+
+<h1>
+
+Байланыс құдығына қауіпсіз кіру
+
+</h1>
+
+<p class="subtitle">
+
+Рөлі:
+👨‍💼 Жұмыс жетекшісі
+
+</p>
+
+<div class="learning-card">
+
+🎯 Мақсаты:
+
+Апаттық-қалпына келтіру жұмыстарына
+бригаданың қауіпсіз жіберілуін
+ұйымдастыру.
+
+</div>
+
+<button
+class="start-button"
+onclick="showQuestion1()">
+
+▶ Миссияны бастау
+
+</button>
+
+</div>
+
+`;
+
+}
+
+function showQuestion1(){
+
+alert(
+"Этап 7-де бірінші сұрақ ашылады."
+);
+
+}
 </script>
 
 </body>
