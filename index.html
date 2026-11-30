@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -19,10 +20,6 @@ body{
 
 min-height:100vh;
 
-display:flex;
-justify-content:center;
-align-items:center;
-
 background:
 linear-gradient(
 135deg,
@@ -30,370 +27,45 @@ linear-gradient(
 #ede9fe
 );
 
+display:flex;
+justify-content:center;
+align-items:center;
+
 padding:20px;
+
+color:#1e293b;
+
+}
+
+.container{
+
+width:100%;
+max-width:1000px;
 
 }
 
 .card{
 
-width:100%;
-max-width:900px;
-
 background:white;
 
-padding:50px;
+padding:40px;
 
 border-radius:30px;
 
 box-shadow:
-0 20px 50px rgba(0,0,0,.1);
-
-text-align:center;
+0 20px 50px rgba(0,0,0,.12);
 
 }
 
 .logo{
 
-font-size:70px;
+font-size:72px;
 
-margin-bottom:20px;
+text-align:center;
 
-}
-
-h1{
-
-font-size:56px;
-
-margin-bottom:15px;
-
-background:
-linear-gradient(
-90deg,
-#2563eb,
-#7c3aed
-);
-
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
+animation:
+floatLogo 3s ease-in-out infinite;
 
 }
 
-.subtitle{
-
-font-size:22px;
-
-color:#475569;
-
-margin-bottom:35px;
-
-}
-
-.info{
-
-background:#f8fafc;
-
-padding:25px;
-
-border-radius:20px;
-
-text-align:left;
-
-line-height:1.8;
-
-margin-bottom:30px;
-
-}
-
-.info h3{
-
-margin-bottom:15px;
-
-}
-
-button{
-
-padding:16px 30px;
-
-border:none;
-
-border-radius:16px;
-
-cursor:pointer;
-
-font-size:18px;
-
-font-weight:700;
-
-color:white;
-
-background:
-linear-gradient(
-90deg,
-#2563eb,
-#7c3aed
-);
-
-}
-
-button:hover{
-
-opacity:.9;
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="card">
-
-<div class="logo">
-🛡️
-</div>
-
-<h1>
-Safety Quest
-</h1>
-
-<p class="subtitle">
-
-Қауіпсіздік мәдениетін дамытуға арналған
-цифрлық оқу платформасы
-
-</p>
-
-<div class="info">
-
-<h3>
-Қош келдіңіз!
-</h3>
-
-<p>
-
-Safety Quest платформасы
-Линиялы-кабельдік цех қызметкерлеріне
-өндірістік қауіптерді тануға,
-тәуекелдерді бағалауға
-және дұрыс шешім қабылдауға көмектеседі.
-
-</p>
-
-<br>
-
-<p>
-
-Сіз нақты өндірістік жағдайларды
-талдайсыз,
-миссияларды орындайсыз,
-тәжірибелік дағдыларыңызды дамытасыз
-және жеке қауіпсіздік паспортын қалыптастырасыз.
-
-</p>
-
-</div>
-
-<button onclick="nextScreen()">
-
-🚀 Бастау
-
-</button>
-
-</div>
-
-<script>
-
-function nextScreen(){
-
-document.body.innerHTML = `
-
-<div class="container">
-
-<div class="card">
-
-<h2 class="section-title">
-
-🛠 Орындайтын жұмыстарды таңдаңыз
-
-</h2>
-
-<div class="works-list">
-
-<label>
-
-<input type="checkbox" value="confined">
-
-🕳 Байланыс құдықтарындағы жұмыстар
-
-</label>
-
-<br><br>
-
-<label>
-
-<input type="checkbox" value="electrical">
-
-⚡ Электр қауіпсіздігі
-
-</label>
-
-<br><br>
-
-<label>
-
-<input type="checkbox" value="excavation">
-
-🚧 Жер жұмыстары
-
-</label>
-
-<br><br>
-
-<label>
-
-<input type="checkbox" value="loading">
-
-📦 Тиеу-түсіру жұмыстары
-
-</label>
-
-<br><br>
-
-<label>
-
-<input type="checkbox" value="poles">
-
-🗼 Тіректерді монтаждау және демонтаждау
-
-</label>
-
-<br><br>
-
-<label>
-
-<input type="checkbox" value="fiber">
-
-🔥 ВОЛС монтаждау және дәнекерлеу
-
-</label>
-
-<br><br>
-
-<label>
-
-<input type="checkbox" value="emergency">
-
-🚨 Апаттық-қалпына келтіру жұмыстары
-
-</label>
-
-</div>
-
-<br>
-
-<button onclick="buildRoute()">
-
-🎯 Бағытты құру
-
-</button>
-
-</div>
-
-<div id="routeContainer"></div>
-
-</div>
-
-`;
-
-}
-function buildRoute(){
-
-const works =
-document.querySelectorAll(
-'input[type="checkbox"]:checked'
-);
-
-let html = `
-
-<div class="card"
-style="margin-top:20px;">
-
-<h2>
-
-🛤 Менің оқу бағытым
-
-</h2>
-
-<br>
-
-<div class="achievement">
-
-✅ Қауіпсіздік негіздері
-
-</div>
-
-`;
-
-works.forEach(item=>{
-
-let title = item.parentElement.innerText;
-
-html += `
-
-<div class="achievement">
-
-🎯 ${title}
-
-</div>
-
-`;
-
-});
-
-html += `
-
-<br>
-
-<button onclick="startTraining()">
-
-🚀 Оқуды бастау
-
-</button>
-
-</div>
-
-`;
-
-document.getElementById(
-"routeContainer"
-).innerHTML = html;
-
-}
-function startTraining(){
-
-alert(
-
-"Этап 3-те нақты оқу модульдері мен миссиялар ашылады."
-
-);
-
-}  
-</script>
-
-</body>
-</html>
-
-🕳 Байланыс құдықтары
-
-⚡ Электр қауіпсіздігі
-
-🚧 Жер жұмыстары
-
-📦 Тиеу-түсіру
-
-🗼 Тіректер
-
-🔥 ВОЛС
-
-🚨 АҚЖ
+@keyframes floatLogo
