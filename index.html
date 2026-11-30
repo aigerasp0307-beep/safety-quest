@@ -672,6 +672,39 @@ font-weight:600;
 cursor:pointer;
 
 }
+
+  .learning-card{
+
+padding:22px;
+
+margin-bottom:15px;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+135deg,
+#dcfce7,
+#ecfccb
+);
+
+font-size:18px;
+
+font-weight:600;
+
+box-shadow:
+0 6px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.learning-card:hover{
+
+transform:
+translateX(5px);
+
+}
   
 </style>
 
@@ -1124,16 +1157,124 @@ onclick="buildLearningPath('${department}')">
 
 }
 
-  function buildLearningPath(department){
+ function buildLearningPath(department){
+
+const selectedWorks = [];
+
+document
+.querySelectorAll(".work-checkbox")
+.forEach((checkbox,index)=>{
+
+if(checkbox.checked){
+
+selectedWorks.push(index);
+
+}
+
+});
+
+if(selectedWorks.length === 0){
+
+alert(
+"Кемінде бір жұмыс түрін таңдаңыз."
+);
+
+return;
+
+}
+
+const workTitles =
+Array.from(
+document.querySelectorAll(".work-card label")
+)
+.filter((item,index)=>
+selectedWorks.includes(index)
+)
+.map(item=>item.innerText);
+
+let pathHTML = "";
+
+workTitles.forEach(work=>{
+
+pathHTML += `
+
+<div class="learning-card">
+
+🎯 ${work}
+
+</div>
+
+`;
+
+});
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<button
+class="back-button"
+onclick="showWorkTypes('${department}')">
+
+⬅ Артқа
+
+</button>
+
+<div class="logo">
+🛤
+</div>
+
+<h1>
+
+Менің оқу бағытым
+
+</h1>
+
+<p class="subtitle">
+
+Жеке оқу жоспары қалыптастырылды
+
+</p>
+
+<div class="learning-card">
+
+✅ Қауіпсіздік негіздері
+
+</div>
+
+<div class="learning-card">
+
+✅ Нұсқама түрлері
+
+</div>
+
+${pathHTML}
+
+<button
+class="start-button"
+onclick="showMissions('${department}')">
+
+🚀 Оқуды бастау
+
+</button>
+
+</div>
+
+`;
+
+}
+
+  function showMissions(department){
 
 alert(
 
 department +
-" үшін оқу бағытын құру келесі этапта қосылады."
+" миссиялары келесі этапта қосылады."
 
 );
 
 }
+
   
 </script>
 
