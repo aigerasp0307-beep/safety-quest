@@ -1248,6 +1248,8 @@ selectedWorks.includes(index)
 )
 .map(item=>item.innerText);
 
+window.selectedWorkTitles = workTitles;
+   
 let pathHTML = "";
 
 workTitles.forEach(work=>{
@@ -1326,18 +1328,76 @@ let missions = [];
 
 if(department === "ЖЖТҚКО"){
 
-missions = [
+let missions = [];
 
-"🕳 Байланыс құдығына қауіпсіз кіру",
+window.selectedWorkTitles.forEach(work=>{
 
-"🚧 Жер қазу жұмыстарындағы қауіптер",
+if(work.includes("Байланыс құдықтарындағы")){
 
-"📡 Биіктіктегі жұмыстар қауіпсіздігі",
+missions.push(
+"🕳 Байланыс құдығына қауіпсіз кіру"
+);
 
-"🔥 ТОБЖ монтаждау кезінде қауіпсіз жұмыс"
+}
 
-];
+if(work.includes("Жер қазу")){
 
+missions.push(
+"🚧 Жер қазу жұмыстарындағы қауіптер"
+);
+
+}
+
+if(work.includes("Биіктіктегі")){
+
+missions.push(
+"📡 Биіктіктегі жұмыстар қауіпсіздігі"
+);
+
+}
+
+if(work.includes("ТОБЖ")){
+
+missions.push(
+"🔥 ТОБЖ монтаждау және дәнекерлеу қауіпсіздігі"
+);
+
+}
+
+if(work.includes("Кәбілді телефон")){
+
+missions.push(
+"🧵 Телефон кәрізіндегі жұмыстар"
+);
+
+}
+
+if(work.includes("Қол және электр аспаптары")){
+
+missions.push(
+"🛠 Қол және электр аспаптарымен жұмыс қауіпсіздігі"
+);
+
+}
+
+if(work.includes("Тиеу-түсіру")){
+
+missions.push(
+"📦 Тиеу-түсіру жұмыстары қауіпсіздігі"
+);
+
+}
+
+if(work.includes("Апаттық")){
+
+missions.push(
+"🚨 АҚЖ кезіндегі қауіпсіздік"
+);
+
+}
+
+});
+  
 }else{
 
 missions = [
