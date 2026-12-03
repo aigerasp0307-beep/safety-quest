@@ -222,13 +222,13 @@ box-shadow:
 
 .start-button{
 
-padding:10px 24px;
+padding:18px 40px;
 
-font-size:16px;
+font-size:20px;
 
 font-weight:600;
 
-min-width:140px;
+min-width:280px;
 
 border-radius:12px;
 
@@ -1762,6 +1762,34 @@ index < safetyLessons.length-1
 'Келесі ➜'
 :
 '📗 Нұсқама түрлеріне өту'
+}
+
+function showInstructionTypes(department){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<h1>
+📗 Нұсқама түрлері
+</h1>
+
+<p class="subtitle">
+Бұл бөлім кейін толықтырылады
+</p>
+
+<button
+class="start-button"
+onclick="showMissions('${department}')">
+
+🎯 Миссияларға өту
+
+</button>
+
+</div>
+
+`;
+
 }
 
 </button>
