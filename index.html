@@ -1310,7 +1310,7 @@ ${pathHTML}
 
 <button
 class="start-button"
-onclick="showMissions('${department}')">
+onclick="showSafetyBasics('${department}')">
 
 🚀 Оқуды бастау
 
@@ -1600,6 +1600,113 @@ alert(
 );
 
 }
+
+const safetyLessons = [
+
+{
+title:"⚠️ Неліктен жазатайым оқиғалар болады?",
+scenario:`
+⏰ Сағат 17:45
+
+Басшы:
+
+"Бүгін міндетті түрде аяқтаймыз"
+
+деп талап қойды.
+`,
+question:"Қауіп қай жерде?",
+answer:"✅ Асығыстық пен қысым жағдайында",
+note:"Тәжірибе қауіпсіздіктің орнына жүрмейді."
+},
+
+{
+title:"🕳 Қауіпті фактор және тәуекел",
+scenario:`
+✅ Құдық ашылған
+
+✅ Қоршау қойылған
+
+✅ Наряд бар
+
+❌ Газ тексерілмеген
+`,
+question:"Не жетіспейді?",
+answer:"✅ Газдық ортаны тексеру",
+note:"Қауіпті фактор әрқашан көрінбейді."
+}
+
+];
+
+function showSafetyBasics(department,index=0){
+
+const lesson = safetyLessons[index];
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<h1>
+📘 Қауіпсіздік негіздері
+</h1>
+
+<p>
+Сабақ ${index+1}/${safetyLessons.length}
+</p>
+
+<div class="learning-card">
+
+<h3>${lesson.title}</h3>
+
+<p>${lesson.scenario}</p>
+
+</div>
+
+<div class="learning-card">
+
+<strong>
+${lesson.question}
+</strong>
+
+</div>
+
+<div class="learning-card">
+
+${lesson.answer}
+
+</div>
+
+<div class="learning-card">
+
+💡 ${lesson.note}
+
+</div>
+
+<button
+class="start-button"
+onclick="${
+index < safetyLessons.length-1
+?
+`showSafetyBasics('${department}',${index+1})`
+:
+`showInstructionTypes('${department}')`
+}">
+
+${
+index < safetyLessons.length-1
+?
+'Келесі ➜'
+:
+'📗 Нұсқама түрлеріне өту'
+}
+
+</button>
+
+</div>
+
+`;
+
+}
+  
 </script>
 
 </body>
