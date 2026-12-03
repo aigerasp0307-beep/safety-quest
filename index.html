@@ -222,38 +222,15 @@ box-shadow:
 
 .start-button{
 
-display:block;
+padding:10px 24px;
 
-margin:35px auto 0;
+font-size:16px;
 
-padding:18px 40px;
+font-weight:600;
 
-font-size:20px;
+min-width:140px;
 
-font-weight:700;
-
-color:white;
-
-border:none;
-
-border-radius:20px;
-
-cursor:pointer;
-
-background:
-linear-gradient(
-90deg,
-#2563eb,
-#7c3aed
-);
-
-box-shadow:
-0 10px 30px rgba(124,58,237,.35);
-
-animation:
-pulse 2s infinite;
-
-transition:.3s;
+border-radius:12px;
 
 }
 
@@ -1647,25 +1624,31 @@ note:"Қауіпті фактор – қауіп көзі. Тәуекел – с
 },
 
 {
+{
 title:"👀 Жасырын қауіптер",
 scenario:`
-Жұмыс басталар алдында:
+Байланыс құдығындағы жұмыс басталғалы жатыр.
 
-✅ Құралдар дайын
+✅ Наряд рәсімделген
 
 ✅ Қоршау қойылған
 
 ✅ Бригада дайын
 
-✅ Наряд рәсімделген
+✅ Құралдар тексерілген
 
-Барлығы қауіпсіз сияқты көрінеді.
+✅ Барлық қызметкерлер ЖҚҚ киген
 
-Бірақ қауіпті жағдайлар әрқашан көзге көрінбейді.
+Сырттай қарағанда бәрі қауіпсіз.
+
+Алайда құдықтағы ауа ортасы тексерілмеген.
+
+Метан, күкіртсутек немесе оттегінің жетіспеуі сырт көзге байқалмайды.
+
+Сондықтан көптеген ауыр оқиғалар көрінетін қауіптен емес,
+көрінбейтін қауіптен болады.
 `,
-question:"Көптеген оқиғалардың негізгі себебі не?",
-answer:"✅ Жасырын немесе дұрыс бағаланбаған тәуекелдер",
-note:"Қауіптің болмауы мен оны байқамау екі түрлі нәрсе."
+note:"Қауіпсіздік көрініспен бағаланбайды. Бақыланбаған қауіп әрқашан тәуекел болып қалады."
 },
 
 {
@@ -1745,15 +1728,16 @@ ${lesson.scenario}
 
 <div style="
 display:flex;
-justify-content:center;
-gap:12px;
+justify-content:space-between;
+align-items:center;
 margin-top:20px;
+width:100%;
 ">
 
 ${index > 0 ? `
 
 <button
-class="back-button"
+class="start-button"
 onclick="showSafetyBasics('${department}',${index-1})">
 
 ⬅ Артқа
