@@ -1719,33 +1719,21 @@ document.querySelector(".container").innerHTML = `
 
 <div class="card">
 
+<p class="subtitle">
+Сабақ ${index+1}/${safetyLessons.length}
+</p>
+
 <h1>
 📘 Қауіпсіздік негіздері
 </h1>
-
-<p>
-Сабақ ${index+1}/${safetyLessons.length}
-</p>
 
 <div class="learning-card">
 
 <h3>${lesson.title}</h3>
 
-<p>${lesson.scenario}</p>
-
-</div>
-
-<div class="learning-card">
-
-<strong>
-${lesson.question}
-</strong>
-
-</div>
-
-<div class="learning-card">
-
-${lesson.answer}
+<p style="white-space:pre-line;">
+${lesson.scenario}
+</p>
 
 </div>
 
@@ -1757,22 +1745,13 @@ ${lesson.answer}
 
 <div style="
 display:flex;
-gap:10px;
-justify-content:center;
-margin-top:20px;
-">
-
-<div style="
-display:flex;
 justify-content:center;
 gap:12px;
 margin-top:20px;
 ">
 
-${
-index>0
-?
-`
+${index > 0 ? `
+
 <button
 class="back-button"
 onclick="showSafetyBasics('${department}',${index-1})">
@@ -1780,10 +1759,8 @@ onclick="showSafetyBasics('${department}',${index-1})">
 ⬅ Артқа
 
 </button>
-`
-:
-''
-}
+
+` : ''}
 
 <button
 class="start-button"
@@ -1801,6 +1778,16 @@ index < safetyLessons.length-1
 'Келесі ➜'
 :
 '📗 Нұсқама түрлеріне өту'
+}
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
 }
 
 </button>
