@@ -1330,8 +1330,6 @@ console.log(window.selectedWorkTitles);
 
 if(department === "ЖЖТҚКО"){
 
-let missions = [];
-
 window.selectedWorkTitles.forEach(work=>{
 
 if(work.includes("Байланыс құдықтарындағы")){
@@ -1382,7 +1380,10 @@ missions.push(
 
 }
 
-if(work.includes("Тиеу-түсіру")){
+if(
+work.includes("Тиеу") ||
+work.includes("түсіру")
+){
 
 missions.push(
 "📦 Тиеу-түсіру жұмыстары қауіпсіздігі"
