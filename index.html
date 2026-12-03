@@ -1433,7 +1433,7 @@ ${mission}
 
 <button
 class="mission-btn"
-onclick="startMission(${index},'${department}')">
+onclick="startMission('${mission}','${department}')"
 
 ▶ Бастау
 
@@ -1481,17 +1481,58 @@ ${missionHTML}
 
 }
 
-function startMission(index,department){
+function startMission(mission,department){
 
-if(department === "ЖЖТҚКО"){
+if(
+mission.includes("Байланыс құдығына")
+){
 
 showWellMission();
+return;
 
-}else{
+}
+
+if(
+mission.includes("Биіктіктегі")
+){
 
 alert(
-"ЭКТО миссиялары кейінгі этапта қосылады."
+"📡 Биіктіктегі жұмыстар миссиясы дайындалуда."
 );
+return;
+
+}
+
+if(
+mission.includes("ТОБЖ")
+){
+
+alert(
+"🔥 ТОБЖ миссиясы дайындалуда."
+);
+return;
+
+}
+
+if(
+mission.includes("Тиеу-түсіру")
+){
+
+alert(
+"📦 Тиеу-түсіру жұмыстары миссиясы дайындалуда."
+);
+return;
+
+}
+
+if(
+mission.includes("Қол және электр аспаптарымен")
+){
+
+alert(
+"🛠 Қол және электр аспаптарымен жұмыс миссиясы дайындалуда."
+);
+return;
 
 }
 
