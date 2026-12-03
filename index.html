@@ -1769,18 +1769,471 @@ index < safetyLessons.length-1
 }
 
 function showInstructionTypes(department){
+  
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<p class="subtitle">
+Сабақ 1/5
+</p>
+
+<h1>
+📗 Нұсқама не үшін қажет?
+</h1>
+
+<div class="learning-card">
+
+Жаңа қызметкер жұмысқа келді.
+
+✅ Құрал берілді
+
+✅ Арнайы киім берілді
+
+✅ Жұмыс орны көрсетілді
+
+Бірақ еңбек қауіпсіздігі бойынша
+нұсқама өткізілген жоқ.
+
+</div>
+
+<div class="learning-card">
+
+💡 Нұсқама қызметкерге қауіпті факторларды, қауіпсіз жұмыс тәсілдерін және еңбек қауіпсіздігі талаптарын
+түсіндіру үшін өткізіледі.
+
+</div>
+
+<div style="
+display:flex;
+justify-content:center;
+gap:12px;
+margin-top:20px;
+">
+
+<button
+class="start-button"
+onclick="showInstructionLesson2('${department}')">
+
+Келесі ➜
+
+</button>
+
+</div>
+
+</div>
+
+;
+
+},
+
+function showInstructionLesson2(department){
 
 document.querySelector(".container").innerHTML = `
 
 <div class="card">
 
+<p class="subtitle">
+Сабақ 2/5
+</p>
+
 <h1>
-📗 Нұсқама түрлері
+📗 Кіріспе нұсқама
 </h1>
 
+<div class="learning-card">
+
+Компанияға жаңа қызметкер қабылданды. Ол әлі нақты жұмыс орнына барған жоқ.
+
+Жұмысқа кіріспес бұрын ұйымның еңбек қауіпсіздігі талаптарымен танысуы қажет.
+
+</div>
+
+<div class="learning-card">
+
+💡 Кіріспе нұсқама:
+
+✅ жаңа қызметкерлерге
+
+✅ тәжірибеден өтушілерге
+
+✅ мердігер ұйым жұмыскерлеріне
+
+өткізіледі.
+
+</div>
+
+<div class="learning-card">
+
+💡 Есте сақта:
+
+Кіріспе нұсқама ұйымдағы жалпы еңбек қауіпсіздігі талаптарымен таныстырады.
+
+Бірақ нақты жұмыс орнындағы қауіптерді түсіндірмейді.
+
+</div>
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:20px;
+width:100%;
+">
+
+<button
+class="start-button"
+onclick="showInstructionTypes('${department}')">
+
+⬅ Артқа
+
+</button>
+
+<button
+class="start-button"
+onclick="showInstructionLesson3('${department}')">
+
+Келесі ➜
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+},
+
+function showInstructionLesson3(department){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
 <p class="subtitle">
-Бұл бөлім кейін толықтырылады
+Сабақ 3/5
 </p>
+
+<h1>
+📗 Жұмыс орнындағы бастапқы нұсқама
+</h1>
+
+<div class="learning-card">
+
+Қызметкер алғаш рет нақты жұмыс орнына келді.
+
+Мысалы:
+
+🕳 Байланыс құдығы
+
+📡 Биіктіктегі жұмыс
+
+🔥 ТОБЖ монтажы
+
+Әр жұмыс орнының өз қауіптері болады.
+
+</div>
+
+<div class="learning-card">
+
+💡 Бастапқы нұсқама нақты жұмыс орнында өткізіледі.
+
+Қызметкерге:
+
+✅ жұмыс орны
+
+✅ жабдықтар
+
+✅ қауіпті факторлар
+
+✅ қауіпсіз жұмыс тәсілдері түсіндіріледі.
+
+</div>
+
+<div class="learning-card">
+
+💡 Есте сақта:
+
+Кіріспе нұсқама бүкіл ұйым туралы.
+
+Ал бастапқы нұсқама нақты жұмыс орны туралы.
+
+</div>
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:20px;
+width:100%;
+">
+
+<button
+class="start-button"
+onclick="showInstructionLesson2('${department}')">
+
+⬅ Артқа
+
+</button>
+
+<button
+class="start-button"
+onclick="showInstructionLesson4('${department}')">
+
+Келесі ➜
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+},
+
+function showInstructionLesson4(department){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<p class="subtitle">
+Сабақ 4/5
+</p>
+
+<h1>
+📗 Қайталама және жоспардан тыс нұсқама
+</h1>
+
+<div class="learning-card">
+
+Филиалда жазатайым оқиға болды. Немесе өндірісте жаңа жабдық енгізілді.
+
+Қызметкерлердің қауіпсіздік талаптарын қайта қарауы қажет.
+
+</div>
+
+<div class="learning-card">
+
+💡 Қайталама нұсқама:
+
+Қауіпсіздік талаптарын ұмытпау және білімді жаңарту үшін өткізіледі.
+
+</div>
+
+<div class="learning-card">
+
+💡 Жоспардан тыс нұсқама:
+
+✅ жазатайым оқиға болғанда
+
+✅ еңбек қауіпсіздігі талаптары өзгергенде
+
+✅ жаңа жабдық енгізілгенде
+
+✅ қауіпсіздік талаптарын бұзу анықталғанда өткізіледі.
+
+</div>
+
+<div class="learning-card">
+
+💡 Есте сақта:
+
+Қайталама нұсқама - білімді жаңарту үшін.
+
+Жоспардан тыс нұсқама - өзгерістерге немесе оқиғаларға байланысты өткізіледі.
+
+</div>
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:20px;
+width:100%;
+">
+
+<button
+class="start-button"
+onclick="showInstructionLesson3('${department}')">
+
+⬅ Артқа
+
+</button>
+
+<button
+class="start-button"
+onclick="showInstructionLesson5('${department}')">
+
+Келесі ➜
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+},
+
+function showInstructionLesson5(department){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<p class="subtitle">
+Сабақ 5/5
+</p>
+
+<h1>
+📗 Мақсатты нұсқама
+</h1>
+
+<div class="learning-card">
+
+Бригада байланыс құдығында апаттық-қалпына келтіру жұмысына шықты.
+
+📋 Наряд-рұқсат рәсімделген
+
+✅ Құралдар дайын
+
+✅ Қорғаныс құралдары бар
+
+Бірақ жұмыс әлі басталған жоқ.
+
+</div>
+
+<div class="learning-card">
+
+💡 Мақсатты нұсқама:
+
+📋 Наряд-рұқсат бойынша жұмыстар алдында
+
+🚨 Апаттық-қалпына келтіру жұмыстары алдында
+
+🔧 Бір реттік жұмыстар алдында
+
+🛠 Қызметкердің күнделікті міндетіне кірмейтін жұмыстар алдында
+
+өткізіледі.
+
+</div>
+
+<div class="learning-card">
+
+💡 Есте сақта:
+
+Мақсатты нұсқама жалпы қауіпсіздік туралы емес.
+
+Ол дәл осы жұмыстың:
+
+✅ қауіптерін
+
+✅ қорғаныс шараларын
+
+✅ қауіпсіз жұмыс тәртібін
+
+түсіндіру үшін өткізіледі.
+
+</div>
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:20px;
+width:100%;
+">
+
+<button
+class="start-button"
+onclick="showInstructionLesson4('${department}')">
+
+⬅ Артқа
+
+</button>
+
+<button
+class="start-button"
+onclick="showInstructionComplete('${department}')">
+
+Аяқтау ✅
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+},
+
+function showInstructionComplete(department){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<div class="logo">
+🏆
+</div>
+
+<h1>
+Нұсқама түрлері аяқталды
+</h1>
+
+<div class="learning-card">
+
+✅ Қауіпсіздік негіздері аяқталды
+
+</div>
+
+<div class="learning-card">
+
+✅ Нұсқама түрлері аяқталды
+
+</div>
+
+<div class="learning-card">
+
+Сіз:
+
+✅ қауіпсіздік негіздерін
+
+✅ қауіпті факторларды
+
+✅ тәуекелдерді бағалау қағидаларын
+
+✅ нұсқама түрлерін оқып шықтыңыз.
+
+</div>
+
+<div class="learning-card">
+
+💡 Енді алған білімді нақты өндірістік жағдайларда қолданатын уақыт келді.
+
+</div>
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:20px;
+width:100%;
+">
+
+<button
+class="start-button"
+onclick="showInstructionLesson5('${department}')">
+
+⬅ Артқа
+
+</button>
 
 <button
 class="start-button"
@@ -1792,10 +2245,12 @@ onclick="showMissions('${department}')">
 
 </div>
 
+</div>
+
 `;
 
 }
- 
+
 </script>
 
 </body>
