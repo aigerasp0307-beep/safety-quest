@@ -860,6 +860,18 @@ onclick="nextStep()">
 
 <script>
 
+let playerXP = 0;
+let completedMissions = 0;
+let completedMissionList = [];
+
+let wellMissionState = {
+    q1:false,
+    q2:false,
+    q3:false,
+    q4:false,
+    q5:false
+};
+
 function toggleAnswer(id){
 
 const answer =
@@ -1513,7 +1525,7 @@ return;
 
 }
 
-  function showWellMission(){
+function showWellMission(){
 
 document.querySelector(".container").innerHTML = `
 
@@ -1527,38 +1539,110 @@ onclick="showMissions('ЖЖТҚКО')">
 
 </button>
 
-<div class="logo">
-🕳
-</div>
+<div class="logo">🕳</div>
 
 <h1>
-
 Байланыс құдығына қауіпсіз кіру
-
 </h1>
 
 <p class="subtitle">
 
-Рөлі:
-👨‍💼 Жұмыс жетекшісі
+Сіз жұмыс жетекшісісіз.
+
+Бригада апаттық-қалпына келтіру жұмыстарына келді.
+
+Құдыққа түсер алдында қауіпсіз жағдай жасау қажет.
 
 </p>
 
 <div class="learning-card">
 
-🎯 Мақсаты:
+🎯 Мақсат:
 
-Апаттық-қалпына келтіру жұмыстарына
-бригаданың қауіпсіз жіберілуін
-ұйымдастыру.
+Құдық ішіндегі жұмыстарды қауіпсіз ұйымдастыру.
+
+</div>
+
+<div class="learning-card">
+
+✅ Наряд-рұқсат
+
+✅ Газдық орта
+
+✅ Желдету
+
+✅ Қоршау
+
+✅ Қауіпсіз шешім қабылдау
+
+бойынша білімді тексеру.
 
 </div>
 
 <button
 class="start-button"
-onclick="showQuestion1()">
+onclick="showWellQuiz()">
 
-▶ Миссияны бастау
+▶ Тесті бастау
+
+</button>
+
+</div>
+
+`;
+
+}
+function showWellQuiz(){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<h1>🕳 Байланыс құдығына қауіпсіз кіру</h1>
+
+<p class="subtitle">
+1/5 сұрақ
+</p>
+
+<div class="mission-card">
+
+<div>
+
+<b>1-сұрақ</b>
+
+<br><br>
+
+Бригада құдыққа келді.
+
+Наряд-рұқсат рәсімделмеген.
+
+Сіздің алғашқы әрекетіңіз қандай?
+
+</div>
+
+<br><br>
+
+<select id="q1">
+
+<option value="">Жауапты таңдаңыз</option>
+
+<option value="A">Жұмысты бастау</option>
+
+<option value="B">Наряд-рұқсатты рәсімдеу</option>
+
+<option value="C">Бір қызметкерді түсіру</option>
+
+</select>
+
+</div>
+
+<br>
+
+<button
+class="start-button"
+onclick="checkQuestion1()">
+
+✅ Тексеру
 
 </button>
 
@@ -1568,6 +1652,29 @@ onclick="showQuestion1()">
 
 }
 
+function checkQuestion1(){
+
+const answer =
+document.getElementById("q1").value;
+
+if(answer === "B"){
+
+wellMissionState.q1 = true;
+
+alert(
+"✅ Дұрыс! Наряд-рұқсат қауіпті жұмыстарға арналған негізгі қауіпсіздік құжаты."
+);
+
+}else{
+
+alert(
+"❌ Қате. Наряд-рұқсатсыз жұмыстарды бастауға болмайды."
+);
+
+}
+
+}
+  
 function showQuestion1(){
 
 alert(
