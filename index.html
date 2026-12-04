@@ -1816,24 +1816,332 @@ onclick="checkWellMission()">
 
 }
 
-function checkQuestion1(){
+function checkWellMission(){
 
-const answer =
-document.getElementById("q1").value;
+let wrongCount = 0;
 
-if(answer === "B"){
+if(
+document.getElementById("q1") &&
+document.getElementById("q1").value === "B"
+){
+wellMissionState.q1 = true;
+}
+
+if(
+document.getElementById("q2") &&
+document.getElementById("q2").value === "B"
+){
+wellMissionState.q2 = true;
+}
+
+if(
+document.getElementById("q3") &&
+document.getElementById("q3").value === "B"
+){
+wellMissionState.q3 = true;
+}
+
+if(
+document.getElementById("q4") &&
+document.getElementById("q4").value === "C"
+){
+wellMissionState.q4 = true;
+}
+
+if(
+document.getElementById("q5") &&
+document.getElementById("q5").value === "A"
+){
+wellMissionState.q5 = true;
+}
+
+if(!wellMissionState.q1) wrongCount++;
+if(!wellMissionState.q2) wrongCount++;
+if(!wellMissionState.q3) wrongCount++;
+if(!wellMissionState.q4) wrongCount++;
+if(!wellMissionState.q5) wrongCount++;
+
+if(
+wellMissionState.q1 &&
+wellMissionState.q2 &&
+wellMissionState.q3 &&
+wellMissionState.q4 &&
+wellMissionState.q5
+){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<div class="logo">🏆</div>
+
+<h1>Миссия аяқталды</h1>
+
+<div class="learning-card">
+
+✅ Барлық сұрақтарға дұрыс жауап берілді
+
+</div>
+
+<button
+class="start-button"
+onclick="showMissions('ЖЖТҚКО')">
+
+🎯 Миссияларға оралу
+
+</button>
+
+</div>
+
+`;
+
+return;
+
+}
+
+alert(
+"Қате сұрақтар қалды: " + wrongCount
+);
+
+showWellQuiz();
+
+}
+  
+function checkWellMission(){
+
+let wrongCount = 0;
+let resultText = "";
+
+if(!wellMissionState.q1){
+
+if(document.getElementById("q1").value === "B"){
 
 wellMissionState.q1 = true;
 
-alert(
-"✅ Дұрыс! Наряд-рұқсат қауіпті жұмыстарға арналған негізгі қауіпсіздік құжаты."
-);
+resultText += `
+<div class="learning-card">
+✅ 1-сұрақ дұрыс
+<br><br>
+Наряд-рұқсат қауіпті жұмыстарды қауіпсіз орындауға арналған негізгі құжат.
+</div>
+`;
 
 }else{
 
-alert(
-"❌ Қате. Наряд-рұқсатсыз жұмыстарды бастауға болмайды."
-);
+wrongCount++;
+
+resultText += `
+<div class="learning-card" style="background:#fee2e2;">
+❌ 1-сұрақ қате
+<br><br>
+Наряд-рұқсатсыз жұмыстарды бастауға болмайды.
+</div>
+`;
+
+}
+
+}
+
+if(!wellMissionState.q2){
+
+if(document.getElementById("q2").value === "B"){
+
+wellMissionState.q2 = true;
+
+resultText += `
+<div class="learning-card">
+✅ 2-сұрақ дұрыс
+<br><br>
+Оттегінің қауіпсіз деңгейі кемінде 19,5% болуы тиіс.
+18,8% жеткіліксіз.
+</div>
+`;
+
+}else{
+
+wrongCount++;
+
+resultText += `
+<div class="learning-card" style="background:#fee2e2;">
+❌ 2-сұрақ қате
+<br><br>
+Алдымен желдетіп қайта өлшеу қажет.
+</div>
+`;
+
+}
+
+}
+
+if(!wellMissionState.q3){
+
+if(document.getElementById("q3").value === "B"){
+
+wellMissionState.q3 = true;
+
+resultText += `
+<div class="learning-card">
+✅ 3-сұрақ дұрыс
+<br><br>
+CH₄ (Метан) жарылыс қаупін тудырады.
+</div>
+`;
+
+}else{
+
+wrongCount++;
+
+resultText += `
+<div class="learning-card" style="background:#fee2e2;">
+❌ 3-сұрақ қате
+<br><br>
+Дұрыс жауап: CH₄ (Метан).
+</div>
+`;
+
+}
+
+}
+
+if(!wellMissionState.q4){
+
+if(document.getElementById("q4").value === "C"){
+
+wellMissionState.q4 = true;
+
+resultText += `
+<div class="learning-card">
+✅ 4-сұрақ дұрыс
+<br><br>
+Мәжбүрлі механикалық желдету ең тиімді әдіс.
+</div>
+`;
+
+}else{
+
+wrongCount++;
+
+resultText += `
+<div class="learning-card" style="background:#fee2e2;">
+❌ 4-сұрақ қате
+<br><br>
+Дұрыс жауап: Мәжбүрлі механикалық желдету жүргізу.
+</div>
+`;
+
+}
+
+}
+
+if(!wellMissionState.q5){
+
+if(document.getElementById("q5").value === "A"){
+
+wellMissionState.q5 = true;
+
+resultText += `
+<div class="learning-card">
+✅ 5-сұрақ дұрыс
+<br><br>
+Барлық қауіпсіздік талаптары орындалған.
+</div>
+`;
+
+}else{
+
+wrongCount++;
+
+resultText += `
+<div class="learning-card" style="background:#fee2e2;">
+❌ 5-сұрақ қате
+<br><br>
+Бұл жағдайда жұмысқа рұқсат беріледі.
+</div>
+`;
+
+}
+
+}
+
+if(
+wellMissionState.q1 &&
+wellMissionState.q2 &&
+wellMissionState.q3 &&
+wellMissionState.q4 &&
+wellMissionState.q5
+){
+
+if(!completedMissionList.includes("well")){
+
+playerXP += 100;
+
+completedMissions += 1;
+
+completedMissionList.push("well");
+
+}
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<div class="logo">🏆</div>
+
+<h1>Миссия аяқталды</h1>
+
+<div class="learning-card">
+✅ Барлық сұрақтарға дұрыс жауап берілді
+</div>
+
+<div class="learning-card">
+🏅 +100 XP
+</div>
+
+<div class="learning-card">
+📈 Жалпы XP: ${playerXP}
+</div>
+
+<button
+class="start-button"
+onclick="showMissions('ЖЖТҚКО')">
+
+🎯 Миссияларға оралу
+
+</button>
+
+</div>
+
+`;
+
+return;
+
+}
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<h1>Нәтиже</h1>
+
+${resultText}
+
+<div class="learning-card">
+
+⚠️ Қате сұрақтарды қайта орындаңыз.
+
+</div>
+
+<button
+class="start-button"
+onclick="showWellQuiz()">
+
+🔄 Қайта көру
+
+</button>
+
+</div>
+
+`;
 
 }
 
