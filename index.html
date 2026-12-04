@@ -1326,7 +1326,17 @@ window.selectedWorkTitles.forEach(work=>{
 if(work.includes("Байланыс құдықтарындағы")){
 
 missions.push(
+
+completedMissionList.includes("well")
+
+?
+
+"✅ Байланыс құдығына қауіпсіз кіру"
+
+:
+
 "🕳 Байланыс құдығына қауіпсіз кіру"
+
 );
 
 }
@@ -1715,30 +1725,6 @@ ${!wellMissionState.q3 ? `
 <option value="C">CO₂ (Көмірқышқыл газы)</option>
 
 </select>
-
-</div>
-
-<div class="mission-card">
-
-<div>
-
-<b>3-сұрақ</b>
-
-<br><br>
-
-Қызметкердің қорғаныс каскасы бар.
-
-Каска басына киілген.
-
-Бірақ иек бауы бекітілмеген.
-
-<br><br>
-
-Жұмыс темірбетон тірекке көтерілу арқылы орындалады.
-
-<br><br>
-
-Жұмыс жетекшісінің шешімі?
 
 </div>
 
@@ -2836,8 +2822,6 @@ onclick="showMissions('${department}')">
 `;
 }
 
-function getLevel(){
-
 function showHeightMission(){
 
 document.querySelector(".container").innerHTML = `
@@ -3172,9 +3156,97 @@ onclick="checkHeightMission()">
 
 </button>
 
+</div>
+
 `;
 
 }
+
+function checkHeightMission(){
+
+let score = 0;
+
+if(document.getElementById("hq1").value === "C"){
+score++;
+}
+
+if(document.getElementById("hq2").value === "B"){
+score++;
+}
+
+if(document.getElementById("hq3").value === "C"){
+score++;
+}
+
+if(document.getElementById("hq4").value === "C"){
+score++;
+}
+
+if(document.getElementById("hq5").value === "A"){
+score++;
+}
+
+if(score === 5){
+
+if(!completedMissionList.includes("height")){
+
+playerXP += 100;
+
+completedMissions += 1;
+
+achievements += 1;
+
+completedMissionList.push("height");
+
+}
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<div class="logo">🏆</div>
+
+<h1>
+
+Биіктіктегі жұмыстар миссиясы аяқталды
+
+</h1>
+
+<div class="learning-card">
+
+✅ Дұрыс жауаптар: ${score}/5
+
+</div>
+
+<div class="learning-card">
+
+🏅 +100 XP
+
+</div>
+
+<button
+class="start-button"
+onclick="showMissions('ЖЖТҚКО')">
+
+🎯 Миссияларға оралу
+
+</button>
+
+</div>
+
+`;
+
+return;
+
+}
+
+alert(
+"Дұрыс жауаптар саны: " + score + "/5"
+);
+
+}
+
+function getLevel(){
   
 if(playerXP >= 1000){
  return "🥇 Алтын";
