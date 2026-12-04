@@ -864,6 +864,8 @@ let playerXP = 0;
 let completedMissions = 0;
 let completedMissionList = [];
 
+let achievements = 0;
+
 let wellMissionState = {
     q1:false,
     q2:false,
@@ -1031,7 +1033,7 @@ onclick="nextStep()">
 </div>
 
 <div class="profile-item achievement-card">
-<div class="profile-number">0</div>
+<div class="profile-number">${achievements}</div>
 <div>🏆 Жетістіктер</div>
 </div>
 
@@ -1057,6 +1059,8 @@ onclick="nextStep()">
 <div class="security-info">
 
 <h3>🛡 Қауіпсіздік көрсеткіштері</h3>
+
+<p>🏅 Деңгей: ${getLevel()}</p>
 
 <p>📊 Қауіпсіздік индексі: 0%</p>
 
@@ -1343,6 +1347,10 @@ missions.push(
 
 }
 
+missions.push(
+"📡 Темірбетон тіректегі жұмыстар қауіпсіздігі"
+);
+  
 if(work.includes("ТОБЖ")){
 
 missions.push(
@@ -1477,6 +1485,13 @@ mission.includes("Байланыс құдығына")
 showWellMission();
 return;
 
+}
+
+if(
+mission.includes("Темірбетон тіректегі")
+){
+showHeightMission();
+return;
 }
 
 if(
@@ -1713,6 +1728,32 @@ ${!wellMissionState.q3 ? `
 </select>
 
 </div>
+
+<div class="mission-card">
+
+<div>
+
+<b>3-сұрақ</b>
+
+<br><br>
+
+Қызметкердің қорғаныс каскасы бар.
+
+Каска басына киілген.
+
+Бірақ иек бауы бекітілмеген.
+
+<br><br>
+
+Жұмыс темірбетон тірекке көтерілу арқылы орындалады.
+
+<br><br>
+
+Жұмыс жетекшісінің шешімі?
+
+</div>
+
+<br>
 
 ` : ''}
 
@@ -2076,6 +2117,8 @@ if(!completedMissionList.includes("well")){
 playerXP += 100;
 
 completedMissions += 1;
+
+achievements += 1;
 
 completedMissionList.push("well");
 
@@ -2804,6 +2847,360 @@ onclick="showMissions('${department}')">
 `;
 }
 
+function getLevel(){
+
+function showHeightMission(){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<button
+class="back-button"
+onclick="showMissions('ЖЖТҚКО')">
+
+⬅ Артқа
+
+</button>
+
+<div class="logo">📡</div>
+
+<h1>
+
+Темірбетон тіректегі жұмыстар
+
+</h1>
+
+<p class="subtitle">
+
+Рөлі:
+👨‍💼 Жұмыс жетекшісі
+
+</p>
+
+<div class="learning-card">
+
+🎯 Мақсаты:
+
+Темірбетон тіректегі жұмыстарды
+қауіпсіз ұйымдастыру.
+
+</div>
+
+<div class="learning-card">
+
+✅ Тіректің техникалық жағдайын бағалау
+
+✅ Темірбетон тіректерге көтерілуге арналған лездер
+
+✅ Қорғаныс каскасын дұрыс пайдалану
+
+✅ Авариялық тіректердегі жұмыстар
+
+✅ Қорытынды шешім қабылдау
+
+</div>
+
+<button
+class="start-button"
+onclick="showHeightQuiz()">
+
+▶ Тесті бастау
+
+</button>
+
+</div>
+
+`;
+
+}
+
+function showHeightMission(){
+
+...
+
+}
+
+function showHeightQuiz(){
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<h1>
+📡 Темірбетон тіректегі жұмыстар
+</h1>
+
+<p class="subtitle">
+
+Барлық сұрақтарға жауап беріңіз
+
+</p>
+
+<div class="mission-card">
+
+<div>
+
+<b>1-сұрақ</b>
+
+<br><br>
+
+Бригада темірбетон тіректегі кабельді ауыстыру жұмысына келді.
+
+Тексеру кезінде:
+
+<br><br>
+
+Тіректің жер деңгейіндегі бөлігінде жарық анықталды.
+
+Тірек тік тұр.
+
+Сырттай құлау қаупі байқалмайды.
+
+<br><br>
+
+Жұмыс жетекшісінің шешімі?
+
+</div>
+
+<br>
+
+<select id="hq1">
+
+<option value="">Таңдау</option>
+
+<option value="A">
+Құлау белгілері болмағандықтан жұмысты бастау
+</option>
+
+<option value="B">
+Тек тәжірибелі қызметкерді шығару
+</option>
+
+<option value="C">
+Тіректің техникалық жарамдылығына қосымша баға берілгенге дейін жұмысты бастамау
+</option>
+
+</select>
+
+</div>
+
+<button
+class="back-button"
+onclick="showHeightMission()">
+
+⬅ Артқа
+
+</button>
+
+</div>
+
+<div class="mission-card">
+
+<div>
+
+<b>2-сұрақ</b>
+
+<br><br>
+
+Қызметкердің темірбетон тіректерге көтерілуге арналған лездері тексерілді.
+
+<br><br>
+
+✅ Металл элементтері бүтін
+
+✅ Бекіту қайыстары жарамды
+
+❌ Мерзімдік сынақтан өткені туралы таңбалау оқылмайды
+
+<br><br>
+
+Жұмыс жетекшісінің әрекеті?
+
+</div>
+
+<br>
+
+<select id="hq2">
+
+<option value="">Таңдау</option>
+
+<option value="A">
+Сырттай жарамды болғандықтан пайдалануға болады
+</option>
+
+<option value="B">
+Мерзімдік сынақтан өткені расталмаған лездерді пайдалануға болмайды
+</option>
+
+<option value="C">
+Тек төмен биіктікте пайдалануға болады
+</option>
+
+</select>
+
+</div>
+
+<select id="hq3">
+
+<option value="">Таңдау</option>
+
+<option value="A">
+Каска басында болғандықтан жұмысқа болады
+</option>
+
+<option value="B">
+Жұмысқа болады, егер көтерілу биіктігі аз болса
+</option>
+
+<option value="C">
+Каска дұрыс бекітілмейінше жұмысты бастауға болмайды
+</option>
+
+</select>
+
+</div>
+
+<div class="mission-card">
+
+<div>
+
+<b>4-сұрақ</b>
+
+<br><br>
+
+Байланыс желісінің тірегі авариялық деп танылған.
+
+Жұмыс тапсырмасы:
+
+<br><br>
+
+Абонент байланысын қалпына келтіру.
+
+<br><br>
+
+Бригада басшысы:
+
+<br>
+
+"Жұмыс 10 минуттан аспайды"
+
+деп ұсынды.
+
+<br><br>
+
+Жұмыс жетекшісінің шешімі?
+
+</div>
+
+<br>
+
+<select id="hq4">
+
+<option value="">Таңдау</option>
+
+<option value="A">
+Жұмыс қысқа уақыт болғандықтан рұқсат беру
+</option>
+
+<option value="B">
+Бір қызметкер ғана көтерілсе рұқсат беру
+</option>
+
+<option value="C">
+Жұмыс қауіпсіздігі толық қамтамасыз етілмейінше көтерілуге рұқсат бермеу
+</option>
+
+</select>
+
+</div>
+
+<div class="mission-card">
+
+<div>
+
+<b>5-сұрақ</b>
+
+<br><br>
+
+✅ Наряд-рұқсат бар
+
+<br>
+
+✅ Тірек техникалық жарамды
+
+<br>
+
+✅ Темірбетон тіректерге көтерілуге арналған лездер сынақтан өткен
+
+<br>
+
+✅ Сақтандыру жүйесі жарамды
+
+<br>
+
+✅ Қорғаныс каскасының иек бауы бекітілген
+
+<br>
+
+✅ Жұмыс аймағы қоршалған
+
+<br>
+
+✅ Қызметкерлер нұсқамадан өткен
+
+<br><br>
+
+Жұмыс жетекшісінің шешімі?
+
+</div>
+
+<br>
+
+<select id="hq5">
+
+<option value="">Таңдау</option>
+
+<option value="A">
+Жұмысты бастауға рұқсат беру
+</option>
+
+<option value="B">
+Қосымша рұқсаттарды күту
+</option>
+
+<option value="C">
+Сақтандыру жүйесін пайдаланбай жұмысты бастау
+</option>
+
+</select>
+
+</div>
+
+<button
+class="start-button"
+onclick="checkHeightMission()">
+
+✅ Тексеру
+
+</button>
+
+`;
+
+}
+  
+if(playerXP >= 1000){
+ return "🥇 Алтын";
+}
+
+if(playerXP >= 500){
+ return "🥈 Күміс";
+}
+
+return "🥉 Қола";
+
+}
+  
 </script>
 
 </body>
