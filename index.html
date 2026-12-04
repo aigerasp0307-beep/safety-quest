@@ -1601,30 +1601,32 @@ document.querySelector(".container").innerHTML = `
 <h1>🕳 Байланыс құдығына қауіпсіз кіру</h1>
 
 <p class="subtitle">
-1/5 сұрақ
+
+Барлық сұрақтарға жауап беріңіз
+
 </p>
+
+${!wellMissionState.q1 ? `
 
 <div class="mission-card">
 
 <div>
 
-<b>1-сұрақ</b>
-
-<br><br>
+<b>1-сұрақ</b><br><br>
 
 Бригада құдыққа келді.
 
 Наряд-рұқсат рәсімделмеген.
 
-Сіздің алғашқы әрекетіңіз қандай?
+Сіздің алғашқы әрекетіңіз?
 
 </div>
 
-<br><br>
+<br>
 
 <select id="q1">
 
-<option value="">Жауапты таңдаңыз</option>
+<option value="">Таңдау</option>
 
 <option value="A">Жұмысты бастау</option>
 
@@ -1636,11 +1638,173 @@ document.querySelector(".container").innerHTML = `
 
 </div>
 
+` : ''}
+
+${!wellMissionState.q2 ? `
+
+<div class="mission-card">
+
+<div>
+
+<b>2-сұрақ</b><br><br>
+
+O₂ (Оттегі) = 18,8 %
+
 <br>
+
+CH₄ (Метан) = 0 %
+
+<br>
+
+H₂S (Күкіртсутек) = 0 ppm
+
+<br>
+
+CO (Көміртек тотығы) = 0 ppm
+
+<br><br>
+
+Құдыққа түсуге бола ма?
+
+</div>
+
+<br>
+
+<select id="q2">
+
+<option value="">Таңдау</option>
+
+<option value="A">Иә</option>
+
+<option value="B">Жоқ, желдетіп қайта өлшеу қажет</option>
+
+<option value="C">Газқағармен түсуге болады</option>
+
+</select>
+
+</div>
+
+` : ''}
+
+${!wellMissionState.q3 ? `
+
+<div class="mission-card">
+
+<div>
+
+<b>3-сұрақ</b><br><br>
+
+Қай газ жарылыс қаупін тудырады?
+
+</div>
+
+<br>
+
+<select id="q3">
+
+<option value="">Таңдау</option>
+
+<option value="A">O₂ (Оттегі)</option>
+
+<option value="B">CH₄ (Метан)</option>
+
+<option value="C">CO₂ (Көмірқышқыл газы)</option>
+
+</select>
+
+</div>
+
+` : ''}
+
+${!wellMissionState.q4 ? `
+
+<div class="mission-card">
+
+<div>
+
+<b>4-сұрақ</b><br><br>
+
+Оттегі мөлшері төмен.
+
+Қандай әрекет дұрыс?
+
+</div>
+
+<br>
+
+<select id="q4">
+
+<option value="">Таңдау</option>
+
+<option value="A">5 минут күту</option>
+
+<option value="B">Қақпақты ашық қалдыру</option>
+
+<option value="C">Мәжбүрлі механикалық желдету жүргізу</option>
+
+</select>
+
+</div>
+
+` : ''}
+
+${!wellMissionState.q5 ? `
+
+<div class="mission-card">
+
+<div>
+
+<b>5-сұрақ</b><br><br>
+
+O₂ = 20,9 %
+
+<br>
+
+CH₄ = 0 %
+
+<br>
+
+H₂S = 0 ppm
+
+<br>
+
+CO = 2 ppm
+
+<br><br>
+
+Наряд-рұқсат бар.
+
+Қоршау бар.
+
+Бақылаушы тағайындалған.
+
+<br><br>
+
+Сіздің шешіміңіз?
+
+</div>
+
+<br>
+
+<select id="q5">
+
+<option value="">Таңдау</option>
+
+<option value="A">Құдыққа түсуге рұқсат беру</option>
+
+<option value="B">Жұмысты тоқтату</option>
+
+<option value="C">Қоршауды алып тастау</option>
+
+</select>
+
+</div>
+
+` : ''}
 
 <button
 class="start-button"
-onclick="checkQuestion1()">
+onclick="checkWellMission()">
 
 ✅ Тексеру
 
