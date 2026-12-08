@@ -3247,13 +3247,94 @@ onclick="checkHeightMission()">
 
 function checkHeightMission(){
 
-let score = 0;
-
 if(
+document.getElementById("hq1") &&
 document.getElementById("hq1").value === "C"
 ){
+heightMissionState.hq1 = true;
+}
 
-score++;
+if(
+document.getElementById("hq2") &&
+document.getElementById("hq2").value === "B"
+){
+heightMissionState.hq2 = true;
+}
+
+if(
+document.getElementById("hq3") &&
+document.getElementById("hq3").value === "C"
+){
+heightMissionState.hq3 = true;
+}
+
+if(
+document.getElementById("hq4") &&
+document.getElementById("hq4").value === "C"
+){
+heightMissionState.hq4 = true;
+}
+
+if(
+document.getElementById("hq5") &&
+document.getElementById("hq5").value === "A"
+){
+heightMissionState.hq5 = true;
+}
+
+if(
+heightMissionState.hq1 &&
+heightMissionState.hq2 &&
+heightMissionState.hq3 &&
+heightMissionState.hq4 &&
+heightMissionState.hq5
+){
+
+if(!completedMissionList.includes("height")){
+
+playerXP += 100;
+completedMissions += 1;
+achievements += 1;
+
+completedMissionList.push("height");
+
+}
+
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<div class="logo">🏆</div>
+
+<h1>
+Биіктіктегі жұмыстар миссиясы аяқталды
+</h1>
+
+<div class="learning-card">
+✅ Барлық сұрақтарға дұрыс жауап берілді
+</div>
+
+<div class="learning-card">
+🏅 +100 құзыреттілік балы
+</div>
+
+<button
+class="start-button"
+onclick="selectDepartment('ЖЖТҚКО')">
+
+📈 Нәтижелер бетіне өту
+
+</button>
+
+</div>
+
+`;
+
+return;
+
+}
+
+showHeightQuiz();
 
 }
 
