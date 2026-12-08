@@ -3002,6 +3002,8 @@ onclick="showMissions('ЖЖТҚКО')">
 
 </div>
 
+${!heightMissionState.hq2 ? `
+
 <div class="mission-card">
 
 <div>
@@ -3048,6 +3050,10 @@ onclick="showMissions('ЖЖТҚКО')">
 
 </div>
 
+` : ''}
+
+${!heightMissionState.hq3 ? `
+
 <div class="mission-card">
 
 <div>
@@ -3089,6 +3095,10 @@ onclick="showMissions('ЖЖТҚКО')">
 </select>
 
 </div>
+
+` : ''}
+
+${!heightMissionState.hq4 ? `
 
 <div class="mission-card">
 
@@ -3143,6 +3153,10 @@ onclick="showMissions('ЖЖТҚКО')">
 </select>
 
 </div>
+
+` : ''}
+
+${!heightMissionState.hq5 ? `
 
 <div class="mission-card">
 
@@ -3206,6 +3220,8 @@ onclick="showMissions('ЖЖТҚКО')">
 
 </div>
 
+` : ''}
+
 <button
 class="start-button"
 onclick="checkHeightMission()">
@@ -3224,24 +3240,56 @@ function checkHeightMission(){
 
 let score = 0;
 
-if(document.getElementById("hq1").value === "C"){
+if(
+document.getElementById("hq1").value === "C"
+){
+
 score++;
+
 }
 
-if(document.getElementById("hq2").value === "B"){
+if(
+document.getElementById("hq2") &&
+document.getElementById("hq2").value === "B"
+){
+
 score++;
+
+heightMissionState.hq2 = true;
+
 }
 
-if(document.getElementById("hq3").value === "C"){
+if(
+document.getElementById("hq3") &&
+document.getElementById("hq3").value === "C"
+){
+
 score++;
+
+heightMissionState.hq3 = true;
+
 }
 
-if(document.getElementById("hq4").value === "C"){
+if(
+document.getElementById("hq4") &&
+document.getElementById("hq4").value === "C"
+){
+
 score++;
+
+heightMissionState.hq4 = true;
+
 }
 
-if(document.getElementById("hq5").value === "A"){
+if(
+document.getElementById("hq5") &&
+document.getElementById("hq5").value === "A"
+){
+
 score++;
+
+heightMissionState.hq5 = true;
+
 }
 
 if(score === 5){
@@ -3298,9 +3346,7 @@ return;
 
 }
 
-alert(
-"Дұрыс жауаптар саны: " + score + "/5"
-);
+showHeightQuiz();
 
 }
 
