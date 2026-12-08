@@ -47,10 +47,9 @@ padding:20px;
 }
 
 .container{
-
-width:100%;
-max-width:1000px;
-
+ width:100%;
+ max-width:1200px;
+ margin:auto;
 }
 
 .card{
@@ -739,6 +738,47 @@ linear-gradient(
 );
 
 }
+
+@media screen and (max-width:768px){
+
+.card{
+    padding:20px;
+}
+
+h1{
+    font-size:32px;
+}
+
+.subtitle{
+    font-size:16px;
+}
+
+.learning-card{
+    padding:15px;
+}
+
+.mission-card{
+    padding:15px;
+}
+
+.profile-grid{
+    grid-template-columns:1fr;
+}
+
+.start-button{
+    width:100%;
+}
+
+.back-button{
+    width:100%;
+}
+
+select{
+    width:100%;
+}
+
+}
+
 </style>
 
 </head>
@@ -2898,6 +2938,14 @@ document.querySelector(".container").innerHTML = `
 
 <div class="card">
 
+<button
+class="back-button"
+onclick="showMissions('ЖЖТҚКО')"
+
+⬅ Артқа
+
+</button>
+
 <h1>
 📡 Темірбетон тіректегі жұмыстар
 </h1>
@@ -2955,14 +3003,6 @@ document.querySelector(".container").innerHTML = `
 </select>
 
 </div>
-
-<button
-class="back-button"
-onclick="showHeightMission()">
-
-⬅ Артқа
-
-</button>
 
 </div>
 
