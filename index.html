@@ -1678,11 +1678,7 @@ ${!wellMissionState.q1 ? `
 
 <b>1-сұрақ</b><br><br>
 
-Бригада құдыққа келді.
-
-Наряд-рұқсат рәсімделмеген.
-
-Сіздің алғашқы әрекетіңіз?
+Бригада құдыққа келді. Наряд-рұқсат рәсімделмеген. Сіздің алғашқы әрекетіңіз?
 
 </div>
 
@@ -2962,6 +2958,7 @@ onclick="showMissions('ЖЖТҚКО')">
 
 </p>
 
+${!heightMissionState.hq1 ? `
 <div class="mission-card">
 
 <div>
@@ -3010,6 +3007,10 @@ onclick="showMissions('ЖЖТҚКО')">
 </div>
 
 </div>
+
+ : ''}
+
+${!heightMissionState.hq2 ? `
 
 ${!heightMissionState.hq2 ? `
 
@@ -3382,7 +3383,13 @@ heightMissionState.hq5 = true;
 
 }
 
-if(score === 5){
+if(
+heightMissionState.hq1 &&
+heightMissionState.hq2 &&
+heightMissionState.hq3 &&
+heightMissionState.hq4 &&
+heightMissionState.hq5
+){
 
 if(!completedMissionList.includes("height")){
 
