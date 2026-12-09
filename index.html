@@ -924,6 +924,8 @@ let heightMissionState = {
  hq5:false
 };
 
+let heightExplanations = [];
+ 
 function toggleAnswer(id){
 
 const answer =
@@ -3246,39 +3248,71 @@ onclick="checkHeightMission()">
 
 function checkHeightMission(){
 
+heightExplanations = [];
+
 if(
 document.getElementById("hq1") &&
 document.getElementById("hq1").value === "C"
 ){
+
 heightMissionState.hq1 = true;
+
+heightExplanations.push(
+"✅ 1-сұрақ: Жарығы бар тіректе қосымша техникалық бағалау жүргізілмей жұмысты бастауға болмайды."
+);
+
 }
 
 if(
 document.getElementById("hq2") &&
 document.getElementById("hq2").value === "B"
 ){
+
 heightMissionState.hq2 = true;
+
+heightExplanations.push(
+"✅ 2-сұрақ: Сынақ мерзімі расталмаған лездерді пайдалануға болмайды."
+);
+
 }
 
 if(
 document.getElementById("hq3") &&
 document.getElementById("hq3").value === "C"
 ){
+
 heightMissionState.hq3 = true;
+
+heightExplanations.push(
+"✅ 3-сұрақ: Биіктікте жұмыс кезінде касканың иек бауы міндетті түрде бекітілуі тиіс."
+);
+
 }
 
 if(
 document.getElementById("hq4") &&
 document.getElementById("hq4").value === "C"
 ){
+
 heightMissionState.hq4 = true;
+
+heightExplanations.push(
+"✅ 4-сұрақ: Авариялық тіректерде қауіпсіздік толық қамтамасыз етілмей жұмыс жүргізілмейді."
+);
+
 }
 
 if(
 document.getElementById("hq5") &&
 document.getElementById("hq5").value === "A"
 ){
+
 heightMissionState.hq5 = true;
+
+heightExplanations.push(
+"✅ 5-сұрақ: Барлық қауіпсіздік талаптары орындалған жағдайда жұмысты бастауға рұқсат беріледі."
+);
+
 }
 
 if(
@@ -3332,7 +3366,49 @@ onclick="selectDepartment('ЖЖТҚКО')">
 return;
 }
 
-showHeightQuiz();
+document.querySelector(".container").innerHTML = `
+
+<div class="card">
+
+<h1>
+📚 Нәтиже
+</h1>
+
+<div class="learning-card">
+
+✅ Дұрыс жауап берілген сұрақтар сақталды
+
+</div>
+
+<div class="learning-card">
+
+${heightExplanations.join("<br><br>")}
+
+</div>
+
+<div class="learning-card">
+
+❌ Кейбір сұрақтарға қате жауап берілді
+
+</div>
+
+<div class="learning-card">
+
+🔄 Тек қате сұрақтарды қайта тапсырыңыз
+
+</div>
+
+<button
+class="start-button"
+onclick="showHeightQuiz()">
+
+🔄 Қайта өту
+
+</button>
+
+</div>
+
+`;
 
 }
 
