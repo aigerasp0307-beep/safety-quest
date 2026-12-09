@@ -3267,90 +3267,89 @@ heightExplanations.push(
 
 }
 
-if(
-document.getElementById("hq2") &&
-document.getElementById("hq2").value === "B"
-){
+if(document.getElementById("hq2")){
 
-heightMissionState.hq2 = true;
+ if(document.getElementById("hq2").value === "B"){
 
-heightExplanations.push(
-"✅ 2-сұрақ: Сынақ мерзімі расталмаған лездерді пайдалануға болмайды."
-);
+   heightMissionState.hq2 = true;
 
-}
+   heightExplanations.push(
+   "✅ 2-сұрақ: Сынақ мерзімі расталмаған лездерді пайдалануға болмайды."
+   );
 
-else{
+ }
+ else{
 
-heightWrongQuestions.push(
-"❌ 2-сұрақ: Темірбетон тіректерге көтерілуге арналған лездер"
-);
+   heightWrongQuestions.push(
+   "❌ 2-сұрақ: Темірбетон тіректерге көтерілуге арналған лездер"
+   );
 
-}
-
-if(
-document.getElementById("hq3") &&
-document.getElementById("hq3").value === "C"
-){
-
-heightMissionState.hq3 = true;
-
-heightExplanations.push(
-"✅ 3-сұрақ: Биіктікте жұмыс кезінде касканың иек бауы міндетті түрде бекітілуі тиіс."
-);
+ }
 
 }
 
-else{
+if(document.getElementById("hq3")){
 
-heightWrongQuestions.push(
-"❌ 3-сұрақ: Қорғаныс каскасы"
-);
+ if(document.getElementById("hq3").value === "C"){
 
-} 
- 
-if(
-document.getElementById("hq4") &&
-document.getElementById("hq4").value === "C"
-){
+   heightMissionState.hq3 = true;
 
-heightMissionState.hq4 = true;
+   heightExplanations.push(
+   "✅ 3-сұрақ: Биіктікте жұмыс кезінде касканың иек бауы міндетті түрде бекітілуі тиіс."
+   );
 
-heightExplanations.push(
-"✅ 4-сұрақ: Авариялық тіректерде қауіпсіздік толық қамтамасыз етілмей жұмыс жүргізілмейді."
-);
+ }
+ else{
 
-}
+   heightWrongQuestions.push(
+   "❌ 3-сұрақ: Қорғаныс каскасы"
+   );
 
-else{
-
-heightWrongQuestions.push(
-"❌ 4-сұрақ: Авариялық тіректердегі жұмыс"
-);
+ }
 
 }
  
-if(
-document.getElementById("hq5") &&
-document.getElementById("hq5").value === "A"
-){
+if(document.getElementById("hq4")){
 
-heightMissionState.hq5 = true;
+ if(document.getElementById("hq4").value === "C"){
 
-heightExplanations.push(
-"✅ 5-сұрақ: Барлық қауіпсіздік талаптары орындалған жағдайда жұмысты бастауға рұқсат беріледі."
-);
+   heightMissionState.hq4 = true;
+
+   heightExplanations.push(
+   "✅ 4-сұрақ: Авариялық тіректерде қауіпсіздік толық қамтамасыз етілмей жұмыс жүргізілмейді."
+   );
+
+ }
+ else{
+
+   heightWrongQuestions.push(
+   "❌ 4-сұрақ: Авариялық тіректердегі жұмыс"
+   );
+
+ }
 
 }
+ 
+if(document.getElementById("hq5")){
 
-else{
+ if(document.getElementById("hq5").value === "A"){
 
-heightWrongQuestions.push(
-"❌ 5-сұрақ: Қорытынды шешім қабылдау"
-);
+   heightMissionState.hq5 = true;
+
+   heightExplanations.push(
+   "✅ 5-сұрақ: Барлық қауіпсіздік талаптары орындалған жағдайда жұмысты бастауға рұқсат беріледі."
+   );
+
+ }
+ else{
+
+   heightWrongQuestions.push(
+   "❌ 5-сұрақ: Қорытынды шешім қабылдау"
+   );
+
+ }
 
 }
-
 
 if(
 heightMissionState.hq1 &&
