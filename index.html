@@ -2401,12 +2401,15 @@ justify-content:space-between;
 align-items:center;
 margin-top:20px;
 width:100%;
+flex-wrap:wrap;
+gap:10px;
 ">
 
 ${index > 0 ? `
 
 <button
 class="start-button"
+style="flex:1; min-width:140px;"
 onclick="showSafetyBasics('${department}',${index-1})">
 
 ⬅ Артқа
@@ -2417,6 +2420,7 @@ onclick="showSafetyBasics('${department}',${index-1})">
 
 <button
 class="start-button"
+style="flex:1; min-width:140px;"
 onclick="${
 index < safetyLessons.length-1
 ?
