@@ -3419,7 +3419,11 @@ onclick="showHeightQuiz()">
 }
 
 function getLevel(){
-  
+
+if(playerXP === 0){
+ return "⚪ Бастапқы деңгей";
+}
+
 if(playerXP >= 1000){
  return "🥇 Алтын";
 }
