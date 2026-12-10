@@ -2019,10 +2019,6 @@ wellMissionState.q4 &&
 wellMissionState.q5
 ){
 
-${
-completedMissionList.includes("height")
-?
-`
 <button
 class="start-button"
 onclick="selectDepartment('ЖЖТҚКО')">
@@ -2030,18 +2026,6 @@ onclick="selectDepartment('ЖЖТҚКО')">
 📈 Нәтижелер бетіне өту
 
 </button>
-`
-:
-`
-<button
-class="start-button"
-onclick="showMissions('ЖЖТҚКО')">
-
-🚀 Келесі миссияға өту
-
-</button>
-`
-}
 
 </div>
 
@@ -2255,6 +2239,10 @@ document.querySelector(".container").innerHTML = `
 📈 Жалпы XP: ${playerXP}
 </div>
 
+${
+completedMissionList.includes("height")
+?
+`
 <button
 class="start-button"
 onclick="selectDepartment('ЖЖТҚКО')">
@@ -2262,6 +2250,18 @@ onclick="selectDepartment('ЖЖТҚКО')">
 📈 Нәтижелер бетіне өту
 
 </button>
+`
+:
+`
+<button
+class="start-button"
+onclick="showMissions('ЖЖТҚКО')">
+
+🚀 Қалған миссияларға өту
+
+</button>
+`
+}
 
 </div>
 
