@@ -753,6 +753,10 @@ body{
     overflow-x:hidden;
 }
 
+.department-grid{
+    grid-template-columns:1fr !important;
+}
+ 
 .card{
     width:100% !important;
     box-sizing:border-box;
@@ -2031,7 +2035,7 @@ document.querySelector(".container").innerHTML = `
 
 <button
 class="start-button"
-onclick="showMissions('ЖЖТҚКО')">
+onclick="selectDepartment('ЖЖТҚКО')"
 
 🎯 Миссияларға оралу
 
