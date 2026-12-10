@@ -2019,27 +2019,29 @@ wellMissionState.q4 &&
 wellMissionState.q5
 ){
 
-document.querySelector(".container").innerHTML = `
-
-<div class="card">
-
-<div class="logo">🏆</div>
-
-<h1>Миссия аяқталды</h1>
-
-<div class="learning-card">
-
-✅ Барлық сұрақтарға дұрыс жауап берілді
-
-</div>
-
+${
+completedMissionList.includes("height")
+?
+`
 <button
 class="start-button"
-onclick="selectDepartment('ЖЖТҚКО')"
+onclick="selectDepartment('ЖЖТҚКО')">
 
 📈 Нәтижелер бетіне өту
 
 </button>
+`
+:
+`
+<button
+class="start-button"
+onclick="showMissions('ЖЖТҚКО')">
+
+🚀 Келесі миссияға өту
+
+</button>
+`
+}
 
 </div>
 
