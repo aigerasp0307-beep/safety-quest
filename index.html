@@ -743,6 +743,22 @@ linear-gradient(
 
 @media screen and (max-width:768px){
 
+body{
+    overflow-x:hidden;
+}
+ 
+.container{
+    width:95% !important;
+    margin:auto;
+    overflow-x:hidden;
+}
+
+.card{
+    width:100% !important;
+    box-sizing:border-box;
+    margin:0 auto;
+}
+ 
 .card{
     padding:20px;
 }
@@ -779,6 +795,15 @@ select{
     width:100%;
 }
 
+div[style*="justify-content:space-between"]{
+    flex-direction:column !important;
+    align-items:stretch !important;
+}
+
+.start-button{
+    width:100% !important;
+}
+ 
 }
 
  @media screen and (max-width: 768px){
@@ -827,6 +852,16 @@ select{
 
 .logo{
     font-size:60px;
+}
+
+div[style*="justify-content:space-between"]{
+    flex-direction:column !important;
+    align-items:stretch !important;
+}
+
+.card{
+    width:100% !important;
+    box-sizing:border-box;
 }
 
 }
